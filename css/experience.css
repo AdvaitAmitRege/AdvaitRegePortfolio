@@ -13,8 +13,8 @@ body .spotlight button:hover,.trial button:hover,.folio-links button:hover{backg
 body .project-research-page:first-child .research-image{object-position:50% 62%}
 @media(min-width:1000px){
  body:not(.projects-index) #projects .project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- body:not(.projects-index) #projects .project-grid .project-research-page:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;align-items:center}
- body:not(.projects-index) #projects .project-research-page:first-child .project-research-visual{height:100%;aspect-ratio:auto}
+ body:not(.projects-index) #projects .project-grid .project-research-page:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:stretch;height:auto;min-height:0}
+ body:not(.projects-index) #projects .project-research-page:first-child .project-research-visual{height:auto;min-height:320px;aspect-ratio:auto}
  body:not(.projects-index) #projects .project-research-page:first-child h3{font-size:3rem}
 }
 body .case-index{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;padding:12px 0 20px;font-size:.95rem}

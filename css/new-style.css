@@ -3127,7 +3127,7 @@ body { overflow-x: clip; }
 /* Even, editorial project cards: image above content, no narrow portrait sliver or hover-only text. */
 .project-grid { align-items:stretch; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,2.2vw,30px); }
 .project-grid.projects-page { grid-template-columns:repeat(3,minmax(0,1fr)); }
-.project-research-page { display:flex !important; flex-direction:column; min-width:0; height:100%; align-self:stretch; border:1px solid rgba(30,30,30,.12); border-radius:8px; overflow:hidden; background:#FFFDFC; box-shadow:0 8px 24px rgba(30,30,30,.055); transition:transform .22s ease,box-shadow .22s ease; }
+.project-research-page { display:flex; flex-direction:column; min-width:0; height:100%; align-self:stretch; border:1px solid rgba(30,30,30,.12); border-radius:8px; overflow:hidden; background:#FFFDFC; box-shadow:0 8px 24px rgba(30,30,30,.055); transition:transform .22s ease,box-shadow .22s ease; }
 .project-research-page:hover { transform:translateY(-3px); box-shadow:0 14px 30px rgba(30,30,30,.09); }
 .project-research-visual { display:block; width:100%; min-height:0; height:auto; aspect-ratio:16 / 10; overflow:hidden; background:#E9E5DE; }
 .project-research-visual img { display:block; width:100%; height:100%; min-height:0; aspect-ratio:16 / 10; object-fit:cover; }
@@ -3213,7 +3213,7 @@ body { overflow-x: clip; }
 .projects .projects-content, .design-journal .journal-grid { margin-top: 0 !important; }
 .projects .project-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch; gap: clamp(18px,2vw,30px); }
 .project-research-page {
-  display: flex !important; flex-direction: column !important; align-items: stretch !important;
+  display: flex; flex-direction: column; align-items: stretch;
   min-width: 0; height: 100%; overflow: hidden; border: 1px solid rgba(30,30,30,.10);
   border-radius: 12px; background: var(--surface, #fffdfc); box-shadow: 0 8px 28px rgba(34,29,22,.045);
 }

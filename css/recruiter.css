@@ -69,3 +69,6 @@ footer{border-top:1px solid var(--line);border-bottom:0}
 header address{margin-left:auto}
 @media screen and (max-width:860px){header address{margin-left:0}.headshot{align-self:start}}
 @media print{.headshot{width:72px}header{gap:12px}}
+
+.work article img{aspect-ratio:16/9;object-fit:contain;background:#f0e9da}
+header .headshot{flex:none;object-fit:cover}

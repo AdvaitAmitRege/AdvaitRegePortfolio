@@ -76,7 +76,7 @@
   close.onclick = () => viewer.close();
   const image = new Image();
   const caption = document.createElement('p');
-  viewer.append(close, image, caption);
+  viewer.append(close, caption);
   viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
   document.body.append(viewer);
   document.addEventListener('portfolio-ready', () => {
@@ -91,7 +91,8 @@
         const img = slide?.querySelector('img');
         if (!img) return;
         carousel.querySelector('.sr-carousel-autoplay[aria-pressed="true"]')?.click();
-        image.src = img.src;
+        caption.before(image);
+        image.src = img.currentSrc || img.src;
         image.alt = img.alt;
         caption.textContent = slide.querySelector('figcaption')?.textContent || img.alt;
         viewer.showModal();

@@ -139,7 +139,7 @@
     const lessons = L(p.lessons).map((lesson, index) => `<p><b>Lesson 0${index + 1}</b>${E(lesson)}</p>`).join('');
     const blocks = (p.blocks || []).map(blockHtml).join('');
     const designFields = [ ['Design pillars', p.designPillars], ['Core gameplay loop', p.gameplayLoop], ['Mechanics & systems', p.mechanics], ['Level design', p.levelDesign], ['Constraints & trade-offs', p.constraints], ['Iteration & testing', p.iterations], ['My contribution', p.contribution], ['Team & collaboration', p.team], ['Results & reflection', p.results] ].filter(([, value]) => String(value || '').trim()).map(([title, value]) => `<section class="sr-project-block sr-case-field"><h2>${E(title)}</h2><p>${E(value).replace(/\n/g,'<br>')}</p></section>`).join('');
-    return `<section class="case-study-hero sr-project-banner" style="min-height:${n(banner.height, 460, 180, 760)}px"><div class="case-study-hero-image"><img src="${E(U(bannerSrc))}" alt="${E(banner.alt || p.title)}" style="object-fit:${E(banner.fit || 'cover')};object-position:${E(banner.position || 'center')};transform:scale(${n(banner.scale, 100, 50, 180) / 100})"></div><div class="case-study-hero-copy"><span class="case-kicker">Case study</span><h1 style="${textStyle(p.titleStyle)}">${E(p.title)}</h1><p class="case-vision-line" style="${textStyle(p.taglineStyle)}">${E(p.tagline)}</p><dl class="case-facts">${facts}</dl></div></section>`
+    return `<section class="case-study-hero sr-project-banner" style="min-height:${n(banner.height, 460, 180, 760)}px"><div class="case-study-hero-image"><img src="${E(U(bannerSrc))}" alt="${E(banner.alt || p.title)}" style="object-fit:${E(banner.fit || 'cover')};object-position:${E(banner.position || 'center')};transform:scale(${n(banner.scale, 100, 50, 180) / 100})"></div><div class="case-study-hero-copy"><span class="case-kicker">Case study</span><h1 style="${textStyle(p.titleStyle)}">${E(p.title)}</h1><p class="case-vision-line" style="${textStyle(p.taglineStyle)}">${E(p.tagline)}</p></div><dl class="case-facts">${facts}</dl></section>`
       + (blocks || legacy)
       + designFields
       + (gallery ? `<section class="case-section"><div class="iteration-grid">${gallery}</div></section>` : '')
@@ -236,6 +236,11 @@
         const dots = [...carousel.querySelectorAll('[data-carousel-dot]')];
         const prev = carousel.querySelector('.sr-carousel-prev'), next = carousel.querySelector('.sr-carousel-next');
         const toggle = carousel.querySelector('.sr-carousel-autoplay');
+        const toolbar = carousel.querySelector('.sr-carousel-toolbar');
+        if (toolbar && prev && next) {
+          toolbar.prepend(prev);
+          toolbar.insertBefore(next, toggle);
+        }
         if (!track || !slides.length) return;
         let index = 0, startX = 0, timer = null, playing = carousel.dataset.autoScroll === 'true' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
         const animation = carousel.dataset.animation || 'slide';

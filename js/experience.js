@@ -104,6 +104,8 @@
     if (!img) return;
     const wrap = document.createElement('div');
     wrap.className = 'route-map';
+    img.width = 1568;
+    img.height = 873;
     img.before(wrap);
     wrap.append(img);
     wrap.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 520 290" aria-hidden="true">
@@ -179,8 +181,7 @@
       nav.append(a);
     });
     hero.before(nav);
-    const target = document.getElementById(location.hash.slice(1));
-    if (target && main.contains(target)) requestAnimationFrame(()=>target.scrollIntoView({behavior:'instant'}));
+
   }
   document.addEventListener('portfolio-ready',enhanceCase);
   if ($('#sr-app')) {
@@ -196,3 +197,21 @@
     addEventListener('resize',progress);
   }
 })();
+
+// Re-align fragments after the dynamically inserted projects and fonts settle.
+document.addEventListener('portfolio-ready', async () => {
+  const hash = location.hash;
+  if (!hash || window !== top) return;
+  const target = document.getElementById(hash.slice(1));
+  if (!target) return;
+  let interrupted = false;
+  const controller = new AbortController();
+  for (const type of ['pointerdown', 'wheel', 'keydown', 'touchstart']) {
+    window.addEventListener(type, () => { interrupted = true; }, {once:true, passive:true, signal:controller.signal});
+  }
+  await document.fonts.ready;
+  requestAnimationFrame(() => {
+    controller.abort();
+    if (!interrupted && hash === location.hash) target.scrollIntoView({behavior:'instant'});
+  });
+}, {once:true});
