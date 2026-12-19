@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://advaitrege.design/</loc></url>
-  <url><loc>https://advaitrege.design/projects.html</loc></url>
   <url><loc>https://advaitrege.design/journal/</loc></url>
-  <url><loc>https://advaitrege.design/project.html?p=lab-1995</loc></url>
-  <url><loc>https://advaitrege.design/project.html?p=the-wrong-floor</loc></url>
-  <url><loc>https://advaitrege.design/project.html?p=four-player-circular-chess</loc></url>
-  <url><loc>https://advaitrege.design/project.html?p=railway-simulator</loc></url>
-  <url><loc>https://advaitrege.design/project.html?p=fps-shooter</loc></url>
-  <url><loc>https://advaitrege.design/project.html?p=the-fleshbound-curse</loc></url>
-  <url><loc>https://advaitrege.design/project.html?p=beyond-guilt</loc></url>
-  <url><loc>https://advaitrege.design/project.html?p=abandoned-temple</loc></url>
+  <url><loc>https://advaitrege.design/work/</loc></url>
+  <url><loc>https://advaitrege.design/recruiter/</loc></url>
+  <url><loc>https://advaitrege.design/resume/</loc></url>
+  <url><loc>https://advaitrege.design/work/beyond-guilt/</loc></url>
+  <url><loc>https://advaitrege.design/work/railway-simulator/</loc></url>
+  <url><loc>https://advaitrege.design/work/fps-shooter/</loc></url>
+  <url><loc>https://advaitrege.design/work/the-wrong-floor/</loc></url>
+  <url><loc>https://advaitrege.design/work/lab-1995/</loc></url>
+  <url><loc>https://advaitrege.design/work/abandoned-temple/</loc></url>
+  <url><loc>https://advaitrege.design/work/four-player-circular-chess/</loc></url>
+  <url><loc>https://advaitrege.design/work/the-fleshbound-curse/</loc></url>
 </urlset>

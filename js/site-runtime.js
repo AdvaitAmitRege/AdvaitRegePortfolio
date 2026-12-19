@@ -12,7 +12,11 @@
     if (/^data:video\//i.test(u) || /\.(mp4|webm|mov|m4v|ogv)(\?|$)/i.test(u)) return `<figure class="sr-video-frame"><video src="${E(U(u))}" controls playsinline preload="metadata" aria-label="Project video"></video></figure>`;
     return `<figure><img src="${E(U(u))}" alt=""></figure>`; };
   const L = s => Array.isArray(s) ? s : String(s || '').split('\n').map(x => x.trim()).filter(Boolean);
-  const key = () => { const n = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') + '.html'; return n === 'project.html' ? n + location.search : n; };
+  const key = () => {
+    if (location.pathname === '/work/') return 'projects.html';
+    const match = location.pathname.match(/^\/work\/([a-z0-9-]+)\//);
+    if (match) return 'project.html?p=' + match[1];
+    const n = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') + '.html'; return n === 'project.html' ? n + location.search : n; };
   const X = '.sr-x,.sr-note,.cursor-dot,.cursor-ring,.site-loader,.journal-modal-backdrop';
   const kids = n => [...n.children].filter(c => !c.matches(X));
   const path = el => { const a = []; for (; el && el !== document.body; el = el.parentNode) a.unshift(kids(el.parentNode).indexOf(el)); return a.join('.'); };
@@ -48,7 +52,7 @@
     ? `<article class="journal-archive-entry sr-x"><div class="journal-entry-header"><span>${E(j.label)}</span><span>${E(j.date)}</span></div><h2>${E(j.title)}</h2><p>${E(j.excerpt)}</p><span class="journal-tag">${E(j.tag)}</span></article>`
     : `<article class="journal-entry sr-x"><div class="journal-entry-header"><span>${E(j.label)}</span><span>${E(j.date)}</span></div><h3>${E(j.title)}</h3><div class="journal-arrow">↓</div><p>${E(j.excerpt)}</p><span class="journal-tag">${E(j.tag)}</span><button class="journal-expand" type="button">READ MORE <span>+</span></button><div class="journal-expanded" hidden><p>${E(j.more || j.excerpt)}</p></div></article>`;
 
-  const link = p => R + 'project.html?p=' + encodeURIComponent(p.id);
+  const link = p => R + 'work/' + encodeURIComponent(p.id) + '/';
   const card = p => {
     const categoryMap = {
       'lab-1995': ['Game Design'],
@@ -140,7 +144,7 @@
       + designFields
       + (gallery ? `<section class="case-section"><div class="iteration-grid">${gallery}</div></section>` : '')
       + (lessons ? `<section class="case-section lessons-section"><div class="lesson-list">${lessons}</div></section>` : '')
-      + `<nav class="case-links" aria-label="Project navigation"><a href="${R}projects.html">← All projects</a>${next && next !== p ? `<a href="${link(next)}">Next · ${E(next.title)} →</a>` : ""}</nav>`;
+      + `<nav class="case-links" aria-label="Project navigation"><a href="${R}work/">← All projects</a>${next && next !== p ? `<a href="${link(next)}">Next · ${E(next.title)} →</a>` : ""}</nav>`;
   };
 
   async function apply(c) {
@@ -212,7 +216,8 @@
       }
       const app = document.getElementById('sr-app');
       if (app) {
-        const p = P.find(x => x.id === new URLSearchParams(location.search).get('p'));
+        const slug = location.pathname.match(/^\/work\/([a-z0-9-]+)\//)?.[1] || new URLSearchParams(location.search).get('p');
+        const p = P.find(x => x.id === slug);
         document.title = p ? p.title + ' | Advait Rege • Game Design' : 'Project not found';
         if (p) {
           const description = document.createElement('meta');
@@ -221,8 +226,6 @@
           document.head.append(description);
         }
         app.innerHTML = p ? page(p, P[(P.indexOf(p)+1) % P.length]) : '<p>Project not found.</p>';
-      const cleanPath = new URLSearchParams(location.search).get('clean');
-      if (p && cleanPath === '/projects/' + p.id + '/') history.replaceState({}, '', cleanPath);
       }
       document.querySelectorAll('img').forEach((img, index) => { if (!img.closest('.hero, .intro-work, .case-study-hero, .header')) img.loading = 'lazy'; img.decoding = 'async'; if (!img.hasAttribute('alt')) img.alt = ''; });
       window.__srCarouselTimers?.forEach(timerId => clearInterval(timerId));

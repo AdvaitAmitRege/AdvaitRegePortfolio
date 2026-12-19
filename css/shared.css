@@ -153,3 +153,18 @@ body .sr-carousel-toolbar button[data-carousel-dot]{min-width:24px;min-height:24
   body .case-study-page .case-study-hero{grid-template-columns:minmax(0,1fr)!important}
   body .case-study-page .case-study-hero-image{height:auto!important;aspect-ratio:16/9}
 }
+
+/* Portrait lockup */
+body .header .logo-lockup{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;padding-left:0}
+.brand-photo{grid-row:1/3;display:block;border-radius:50%;object-fit:cover}
+.portrait-block{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.portrait-block img{width:clamp(112px,13vw,180px);height:auto;border-radius:50%;outline:1px solid #cfb99f;outline-offset:5px}
+@media(max-width:960px){
+  body .header .logo-lockup{column-gap:8px}
+  .brand-photo{width:36px;height:36px}
+}
+@media(max-width:540px){
+  body .header .logo-lockup .logo-subtitle{display:none}
+  body .header .logo-lockup .logo-text{grid-row:1/3}
+  .portrait-block img{width:88px}
+}

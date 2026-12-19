@@ -171,7 +171,7 @@
     nav.className='case-index';
     nav.setAttribute('aria-label','In this case study');
     const minutes = Math.max(1,Math.ceil(main.textContent.trim().split(/\s+/).length/210));
-    nav.innerHTML = '<a href="projects.html">← All projects</a><span>~'+minutes+' min read</span>';
+    nav.innerHTML = '<a href="/work/">← All projects</a><span>~'+minutes+' min read</span>';
     links.forEach(([id,label]) => {
       const a = document.createElement('a');
       a.href='#'+id;
