@@ -11,7 +11,7 @@
     if (v) return `<figure class="sr-emb"><iframe src="https://player.vimeo.com/video/${v[1]}" allowfullscreen loading="lazy"></iframe></figure>`;
     if (/^data:video\//i.test(u) || /\.(mp4|webm|mov|m4v|ogv)(\?|$)/i.test(u)) return `<figure class="sr-video-frame"><video src="${E(U(u))}" controls playsinline preload="metadata" aria-label="Project video"></video></figure>`;
     return `<figure><img src="${E(U(u))}" alt=""></figure>`; };
-  const L = s => String(s || '').split('\n').map(x => x.trim()).filter(Boolean);
+  const L = s => Array.isArray(s) ? s : String(s || '').split('\n').map(x => x.trim()).filter(Boolean);
   const key = () => { const n = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') + '.html'; return n === 'project.html' ? n + location.search : n; };
   const X = '.sr-x,.sr-note,.cursor-dot,.cursor-ring,.site-loader,.journal-modal-backdrop';
   const kids = n => [...n.children].filter(c => !c.matches(X));
@@ -45,14 +45,14 @@
     if (document.body.classList.contains('projects-index')) {
       return `<article class="project-card archive-project-card sr-x scrolled-in" data-category="${E(cats.join('|').toLowerCase())}" data-title="${E(p.title)}" data-search="${E(searchable)}">
         <a class="archive-card-media" href="${href}" aria-label="View ${E(p.title)}"><img src="${E(U(p.cover))}" alt="${E(p.title)}" loading="lazy"><span class="archive-card-index">${String((window.__srProjectCardIndex = (window.__srProjectCardIndex || 0) + 1)).padStart(2,'0')}</span></a>
-        <div class="archive-card-body"><span class="research-kicker">Case study</span><h3><a href="${href}">${E(p.title)}</a></h3><p class="archive-card-tagline">${E(p.tagline || p.challenge || '')}</p><div class="archive-card-meta"><span>${E(p.role || 'Game Design')}</span><span>${E(p.engine || '')}</span></div><a href="${href}" class="archive-card-link">Explore project <span aria-hidden="true">↗</span></a></div>
+        <div class="archive-card-body"><span class="research-kicker">${E(p.status || "Case study")}</span><h3><a href="${href}">${E(p.title)}</a></h3><p class="archive-card-tagline">${E(p.tagline || p.challenge || '')}</p><div class="archive-card-meta"><span>${E(p.role || 'Game Design')}</span><span>${E(p.engine || '')}</span></div><a href="${href}" class="archive-card-link">Explore project <span aria-hidden="true">↗</span></a></div>
       </article>`;
     }
     return `<article class="project-card project-research-page sr-x scrolled-in">
       <a class="project-research-visual" href="${href}" aria-label="View ${E(p.title)}"><img class="research-image research-final" src="${E(U(p.cover))}" alt="${E(p.title)}" loading="lazy"><span class="research-image-index">Selected work</span></a>
-      <div class="project-research-content"><span class="research-kicker">Case study</span><h3><a href="${href}">${E(p.title)}</a></h3><p class="research-card-summary">${E(p.tagline || p.challenge || '')}</p>
-      <dl class="research-meta"><div><dt>Role</dt><dd>${E(p.role)}</dd></div><div><dt>Status</dt><dd>${E(p.duration)}</dd></div></dl>
-      <div class="research-block"><strong>Design challenge</strong><p>${E(p.challenge)}</p></div><a href="${href}" class="btn btn-project btn-small">READ CASE STUDY <span aria-hidden="true">↗</span></a></div>
+      <div class="project-research-content"><span class="research-kicker">${E(p.status || "Case study")}</span><h3><a href="${href}">${E(p.title)}</a></h3><p class="research-card-summary">${E(p.tagline || p.challenge || '')}</p>
+      <dl class="research-meta"><div><dt>Role</dt><dd>${E(p.role)}</dd></div><div><dt>Engine</dt><dd>${E(p.engine)}</dd></div></dl>
+      <a href="${href}" class="btn btn-project btn-small">READ CASE STUDY <span aria-hidden="true">↗</span></a></div>
     </article>`;
   };
 
@@ -100,7 +100,7 @@
     return '';
   };
   const page = p => {
-    const facts = [['Genre', p.genre], ['Role', p.role], ['Engine', p.engine], ['Duration', p.duration], ['Platform', p.platform]].filter(f => f[1]).map(f => `<div><dt>${f[0]}</dt><dd>${E(f[1])}</dd></div>`).join('');
+    const facts = [['Genre', p.genre], ['Role', p.role], ['Engine', p.engine], ['Scope', p.duration], ['Platform', p.platform]].filter(f => f[1]).map(f => `<div><dt>${f[0]}</dt><dd>${E(f[1])}</dd></div>`).join('');
     const banner = p.banner || {};
     const bannerSrc = banner.src || p.cover;
     const legacy = [['The vision', p.vision], ['The challenge', p.challenge], ['The solution', p.solution], ['The outcome', p.outcome]].filter(item => item[1]).map(item => `<section class="case-section"><span class="case-section-label">${item[0]}</span><h2>${item[0]}</h2><p>${E(item[1])}</p></section>`).join('');
@@ -155,7 +155,7 @@
       if (jg) J.slice(0, 3).reverse().forEach(j => jg.insertAdjacentHTML('afterbegin', jEntry(j)));
       if (ja) J.slice().reverse().forEach(j => ja.insertAdjacentHTML('afterbegin', jEntry(j, 1)));
       const pg = document.querySelector('.project-grid');
-      if (pg) (document.body.classList.contains('projects-index') ? P : P.slice(0, 3)).forEach(p => pg.insertAdjacentHTML('beforeend', card(p)));
+      if (pg) (document.body.classList.contains('projects-index') ? P : P.slice(0, 4)).forEach(p => pg.insertAdjacentHTML('beforeend', card(p)));
       const timelineHost = document.querySelector('[data-development-timeline]');
       if (timelineHost) {
         timelineHost.classList.remove('timeline-layout-snake','timeline-layout-wavy','timeline-layout-vertical');
@@ -185,7 +185,13 @@
       const app = document.getElementById('sr-app');
       if (app) {
         const p = P.find(x => x.id === new URLSearchParams(location.search).get('p'));
-        document.title = p ? p.title : 'Project not found';
+        document.title = p ? p.title + ' | Advait Rege • Game Design' : 'Project not found';
+        if (p) {
+          const description = document.createElement('meta');
+          description.name = 'description';
+          description.content = p.tagline;
+          document.head.append(description);
+        }
         app.innerHTML = p ? page(p) : '<p>Project not found.</p>';
       const cleanPath = new URLSearchParams(location.search).get('clean');
       if (p && cleanPath && cleanPath.startsWith('/projects/') && cleanPath.endsWith('/')) history.replaceState({}, '', cleanPath);

@@ -3405,3 +3405,15 @@ button:disabled, [aria-disabled="true"] { cursor:not-allowed; opacity:.58; }
 .project-grid .project-card[hidden]{display:none!important}
 @media(max-width:640px){.category-options{gap:7px}.category-btn{padding:8px 11px;font-size:.8rem}.project-search-label input{max-width:100%;width:100%;box-sizing:border-box}}
 @media(prefers-reduced-motion:reduce){.category-btn{transition:none}}
+
+@media (max-width:768px) {
+  .header .navigation:not(.active) {display:none}
+  .header .navigation.active {display:block;background:#f6f4ef;max-height:75vh;overflow:auto;z-index:50}
+  .header .header-content {display:flex;flex-direction:row;align-items:center;flex-wrap:nowrap}
+  .header .menu-toggle {padding:10px}
+}
+@media (max-width:768px) {
+  .header .header-content .logo {width:auto;min-width:0;flex:1}
+  .header .header-content .menu-toggle {flex:0 0 46px;width:46px;align-items:center}
+  .header .menu-toggle span {width:24px;height:3px;background:#25483c}
+}

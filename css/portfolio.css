@@ -1,0 +1,39 @@
+main > section {scroll-margin-top:105px}
+.intro-work,.folio-strip,.folio-about,.folio-contact {
+  margin-inline:auto; width:min(94%,1280px); padding-block:clamp(40px,5vw,86px);
+  border-bottom:1px solid #dcd8ce;
+}
+.intro-work,.folio-about {display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:5%}
+.folio-label,.folio-strip small {color:#285946;letter-spacing:.09em;font:600 12px/1.6 Sora,sans-serif;text-transform:uppercase}
+.intro-work h1,.folio-contact h2,.folio-about h2,.folio-strip h2 {
+  font:600 clamp(32px,4.4vw,72px)/1.04 "Clash Display",Arial,sans-serif;
+  letter-spacing:-.04em;margin:18px 0;color:#191a18
+}
+.intro-work em {color:#b14c22;font-style:normal}
+.intro-work p,.folio-about p,.folio-contact p {font-size:clamp(15px,1.25vw,19px);line-height:1.75;color:#46544e}
+.intro-work figure {margin:0;min-width:0;background:#fffdf9;padding:10px;box-shadow:0 12px 32px #33261718;transform:rotate(1deg)}
+.intro-work video {width:100%;aspect-ratio:16/9;object-fit:contain;display:block;background:#171918}
+.intro-work figcaption {padding:10px 5px 2px;font:500 22px/1.3 Caveat,cursive}
+.intro-work a,.folio-strip a,.folio-contact a {color:#25483c;text-decoration:underline;text-underline-offset:4px}
+.folio-links {display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:24px;font:600 14px Sora,sans-serif}
+.intro-work .folio-links a:first-child {padding:15px 20px;background:#25483c;color:white;text-decoration:none;border-radius:4px}
+.folio-strip {display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:24px}
+.folio-strip h2 {font-size:32px}
+.folio-strip small {display:block;margin-top:10px;font-size:10px}
+.folio-contact > a {display:inline-block;margin-top:18px;font-size:clamp(15px,2.3vw,34px);overflow-wrap:anywhere}
+#projects .project-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+#projects .project-research-page {display:flex;flex-direction:column;align-items:stretch;margin:0}
+#projects .project-research-visual {width:100%;aspect-ratio:16/9;min-height:0;height:auto}
+#projects .project-research-visual img {width:100%;height:100%;object-fit:cover}
+#projects .project-research-content {padding:22px;flex:1}
+@media(max-width:840px){
+  .intro-work,.folio-about,.folio-strip,#projects .project-grid {grid-template-columns:minmax(0,1fr);gap:24px}
+  .intro-work h1 {font-size:clamp(30px,9vw,54px)}
+  .intro-work figure {transform:none}
+  .folio-links {gap:14px;font-size:13px}
+  #projects .project-research-content {padding:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::after,*::before {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .section,.project-card,.journal-entry {opacity:1!important;transform:none!important}
+}
