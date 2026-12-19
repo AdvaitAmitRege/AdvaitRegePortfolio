@@ -113,6 +113,7 @@
       <path d="M427 169 L142 164 M427 169 L340 177 337 200"/>
       <path d="M270 149a17 17 0 1 0 1 0 M324 149a17 17 0 1 0 1 0 M337 184a16 16 0 1 0 1 0"/>
     </svg>`);
+    wrap.querySelectorAll('path').forEach(path => path.setAttribute('pathLength','1'));
     const tools = document.createElement('div');
     tools.className = 'map-tools';
     tools.innerHTML = '<div role="group" aria-label="Highlight a design layer"></div><p aria-live="polite"></p>';

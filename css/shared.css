@@ -46,7 +46,7 @@ body .folio-contact a:hover {color:#ffd4ad}
 body .case-back-link {color:var(--pine)}
 body .case-links {display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:48px auto;max-width:980px;padding:24px 0;border-top:1px solid var(--line)}
 body .case-links a {color:var(--pine);font-weight:600}
-body .intro-work {animation:arrive .45s ease-out}
+
 @keyframes arrive {from{opacity:.65;transform:translateY(8px)}}
 @media(min-width:769px) and (max-width:1050px) {
   body .header .navigation .nav-list {gap:10px;flex-wrap:wrap}
@@ -212,3 +212,50 @@ body .brand-photo,body .portrait-block img{aspect-ratio:1;object-fit:cover;objec
   body .sr-photo-carousel .sr-carousel-autoplay{flex-basis:100%;max-width:160px}
   body .sr-photo-carousel .sr-carousel-slide figcaption{font-size:.94rem}
 }
+
+/* Motion stays decorative. Navigation and reading positions never depend on it. */
+.lamp-dust{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lamp-dust i{position:absolute;display:block;opacity:0;background:#ffe0a2;border-radius:50%;box-shadow:0 0 5px 1px #ffc46a88}
+@keyframes dust-rise{
+  0%{opacity:0;transform:translate(0,6px)}
+  30%{opacity:.74}
+  62%{opacity:.42}
+  100%{opacity:0;transform:translate(var(--drift),-54px)}
+}
+@keyframes ink-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes paper-entry{from{opacity:.25;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes still-entry{from{opacity:.6;scale:1.035}to{opacity:1;scale:1}}
+@keyframes trace-route{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media screen and (prefers-reduced-motion:no-preference){
+  .lamp-dust i{animation-name:dust-rise;animation-timing-function:ease-in-out}
+  body .intro-work{animation:none}
+  body .intro-work>div:first-child>*{animation:paper-entry .55s cubic-bezier(.2,.7,.25,1) backwards}
+  body .intro-work h1{animation-delay:65ms}
+  body .intro-work>div:first-child p{animation-delay:120ms}
+  body .intro-work>div:first-child .folio-links{animation-delay:180ms}
+  .spotlight .still{overflow:hidden}
+  .spotlight .still img{animation:still-entry .9s cubic-bezier(.2,.65,.25,1) backwards}
+  body .section-title.ink-in::after{transform-origin:left;animation:ink-line .65s .12s ease-out backwards}
+  body .case-study-hero-copy,body .case-study-hero-image,body .case-facts,
+  body .journal-modal-content,body .image-viewer[open],body .ruling:not([hidden]),
+  body details[open] > p{animation:paper-entry .36s ease-out backwards}
+  body .case-facts{animation-delay:.1s}
+  body .sr-project-block[data-reveal]{animation:none!important}
+  body .route-map path.highlight{stroke-dasharray:1;animation:trace-route .85s ease-in-out}
+  body .map-tools p{transition:color .2s}
+  body :is(.shot-picker,.map-tools,.trial,.folio-links,.sr-carousel-toolbar,.category-options) button,
+  body .back-top,body .case-links a,body .folio-strip a {
+    transition:background-color .22s,color .22s,translate .22s,scale .18s
+  }
+  body :is(button,.btn,.back-top):active{scale:.97}
+  @media(hover:hover) and (pointer:fine){
+    body .folio-strip a:hover,body .case-links a:last-child:hover{translate:4px 0}
+    body .case-links a:first-child:hover{translate:-4px 0}
+    body .shot-picker button:hover,body .map-tools button:hover,body .back-top:hover{translate:0 -2px}
+    body .project-card .btn span{display:inline-block;transition:translate .25s}
+    body .project-card:hover .btn span{translate:3px -3px}
+    body .portrait-block img{transition:outline-offset .3s}
+    body .portrait-block img:hover{outline-offset:9px}
+  }
+}
+@media print{.lamp-dust{display:none}}

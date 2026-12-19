@@ -72,3 +72,11 @@ header address{margin-left:auto}
 
 .work article img{aspect-ratio:16/9;object-fit:contain;background:#f0e9da}
 header .headshot{flex:none;object-fit:cover}
+
+@media screen and (prefers-reduced-motion:no-preference){
+  @keyframes overview-in{from{opacity:.4;translate:0 10px}to{opacity:1;translate:0 0}}
+  header,article{animation:overview-in .4s ease-out backwards}
+  article:nth-of-type(2){animation-delay:70ms}
+  article:nth-of-type(3){animation-delay:140ms}
+  .primary{transition:background-color .2s}
+}

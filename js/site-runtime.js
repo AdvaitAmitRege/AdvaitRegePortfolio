@@ -80,7 +80,7 @@
       </article>`;
     }
     return `<article class="project-card project-research-page sr-x scrolled-in">
-      <a class="project-research-visual" href="${href}" aria-label="View ${E(p.title)}"><img class="research-image research-final" src="${E(U(p.id === 'beyond-guilt' ? 'assets/images/BeyondGuilt/files.webp' : cardImage))}" alt="${E(p.title)}" loading="lazy"><span class="research-image-index">Selected work</span></a>
+      <a class="project-research-visual" href="${href}" aria-label="View ${E(p.title)}"><img class="research-image research-final" src="${E(U(cardImage))}" alt="${E(p.title)}" loading="lazy"><span class="research-image-index">Selected work</span></a>
       <div class="project-research-content"><span class="research-kicker">${E(p.status || "Case study")}</span><h3><a href="${href}">${E(p.title)}</a></h3><p class="research-card-summary">${E(p.tagline || p.challenge || '')}</p>
       <dl class="research-meta"><div><dt>Role</dt><dd>${E(p.role)}</dd></div><div><dt>Engine</dt><dd>${E(p.engine)}</dd></div></dl>
       <a href="${href}" class="btn btn-project btn-small">View case study <span aria-hidden="true">↗</span></a></div>
