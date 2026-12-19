@@ -3,7 +3,7 @@
   const R = document.currentScript.src.replace(/js\/site-runtime\.js.*$/, '');
   const ED = top !== window && document.referrer.startsWith(location.origin + '/') && top.__srAdmin; // inside the admin preview
   const M = { accent: '#C86A3A', sec: '#2E5E4E', bg: '#F6F4EF', text: '#1E1E1E', muted: '#58677C', surface: '#FFFDFC' };
-  const NG = ['Clash Display', 'General Sans']; // served by Fontshare, not Google
+  const NG = ['Georgia', 'Plex'];
   const E = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const U = u => { u = String(u || ''); if (/^(https?:|data:|blob:|\/\/)/i.test(u)) return u; if (u.startsWith('/')) return u; return R + u; };
   const med = u => { u = String(u || '').trim(); if (!u) return ''; const y = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/), v = u.match(/vimeo\.com\/(\d+)/);
@@ -73,7 +73,7 @@
       <a class="project-research-visual" href="${href}" aria-label="View ${E(p.title)}"><img class="research-image research-final" src="${E(U(p.cover))}" alt="${E(p.title)}" loading="lazy"><span class="research-image-index">Selected work</span></a>
       <div class="project-research-content"><span class="research-kicker">${E(p.status || "Case study")}</span><h3><a href="${href}">${E(p.title)}</a></h3><p class="research-card-summary">${E(p.tagline || p.challenge || '')}</p>
       <dl class="research-meta"><div><dt>Role</dt><dd>${E(p.role)}</dd></div><div><dt>Engine</dt><dd>${E(p.engine)}</dd></div></dl>
-      <a href="${href}" class="btn btn-project btn-small">READ CASE STUDY <span aria-hidden="true">↗</span></a></div>
+      <a href="${href}" class="btn btn-project btn-small">View case study <span aria-hidden="true">↗</span></a></div>
     </article>`;
   };
 
@@ -112,7 +112,7 @@
       const animation = ['slide','fade','zoom'].includes(b.animation) ? b.animation : 'slide';
       const height = n(b.imageHeight, 560, 160, 900);
       const slides = images.map((image, slideIndex) => `<figure class="sr-carousel-slide${slideIndex === 0 ? ' is-active' : ''}" data-slide-index="${slideIndex}" aria-hidden="${slideIndex !== 0}"><img src="${E(U(image.src))}" alt="${E(image.alt || b.heading || 'Project image')}" style="height:min(${height}px,65vw);object-fit:${b.fit === 'cover' ? 'cover' : 'contain'}" loading="lazy">${b.showCaptions !== false && image.caption ? `<figcaption>${E(image.caption)}</figcaption>` : ''}</figure>`).join('');
-      return `${blockOpen(b,index,'sr-block-carousel')}<div class="sr-carousel-context">${b.eyebrow ? `<span class="sr-carousel-eyebrow">${E(b.eyebrow)}</span>` : ''}${b.heading ? `<h2 style="${textStyle(b.headingStyle)}">${E(b.heading)}</h2>` : ''}${b.description ? `<p style="${textStyle(b.descriptionStyle)}">${E(b.description)}</p>` : ''}</div><div class="sr-photo-carousel" data-animation="${animation}" data-auto-scroll="${b.autoScroll ? 'true' : 'false'}" data-interval="${n(b.interval,5,2,30)}" aria-label="${E(b.heading || b.eyebrow || 'Project image carousel')}"><div class="sr-carousel-viewport"><div class="sr-carousel-track" data-animation="${animation}">${slides}</div>${b.showArrows !== false ? '<button class="sr-carousel-arrow sr-carousel-prev" type="button" aria-label="Previous image">←</button><button class="sr-carousel-arrow sr-carousel-next" type="button" aria-label="Next image">→</button>' : ''}</div><div class="sr-carousel-toolbar">${b.showDots !== false ? `<div class="sr-carousel-dots" role="tablist">${images.map((image, slideIndex) => `<button type="button" data-carousel-dot="${slideIndex}" aria-label="Show image ${slideIndex + 1}"${slideIndex === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div>` : '<span></span>'}<button class="sr-carousel-autoplay" type="button" aria-pressed="${b.autoScroll ? 'true' : 'false'}">${b.autoScroll ? 'Pause auto-scroll' : 'Auto-scroll'}</button></div></div></section>`;
+      return `${blockOpen(b,index,'sr-block-carousel')}<div class="sr-carousel-context">${b.eyebrow ? `<span class="sr-carousel-eyebrow">${E(b.eyebrow)}</span>` : ''}${b.heading ? `<h2 style="${textStyle(b.headingStyle)}">${E(b.heading)}</h2>` : ''}${b.description ? `<p style="${textStyle(b.descriptionStyle)}">${E(b.description)}</p>` : ''}</div><div class="sr-photo-carousel" data-animation="${animation}" data-auto-scroll="${b.autoScroll ? 'true' : 'false'}" data-interval="${n(b.interval,5,2,30)}" aria-label="${E(b.heading || b.eyebrow || 'Project image carousel')}"><div class="sr-carousel-viewport"><div class="sr-carousel-track" aria-live="polite" data-animation="${animation}">${slides}</div>${b.showArrows !== false ? '<button class="sr-carousel-arrow sr-carousel-prev" type="button" aria-label="Previous image">←</button><button class="sr-carousel-arrow sr-carousel-next" type="button" aria-label="Next image">→</button>' : ''}</div><div class="sr-carousel-toolbar">${b.showDots !== false ? `<div class="sr-carousel-dots" role="group" aria-label="Choose image">${images.map((image, slideIndex) => `<button type="button" data-carousel-dot="${slideIndex}" aria-label="Show image ${slideIndex + 1}"${slideIndex === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div>` : '<span></span>'}<button class="sr-carousel-autoplay" type="button" aria-pressed="${b.autoScroll ? 'true' : 'false'}">${b.autoScroll ? 'Pause auto-scroll' : 'Auto-scroll'}</button></div></div></section>`;
     }
     if (type === 'quote') return `${blockOpen(b,index,'sr-block-quote')}<blockquote><p style="${textStyle(b.style)}">“${E(b.text)}”</p>${b.attribution ? `<cite>${E(b.attribution)}</cite>` : ''}</blockquote></section>`;
     if (type === 'button') { const href = String(b.url || '#').trim(); const safeHref = publicLink(href); return `${blockOpen(b,index,'sr-block-button')}<div style="text-align:${['left','center','right'].includes(b.align) ? b.align : 'left'}"><a class="sr-content-button sr-button-${['solid','outline','text'].includes(b.variant) ? b.variant : 'solid'}" href="${E(safeHref)}">${E(b.text || 'Learn more')} ↗</a></div></section>`; }
@@ -139,7 +139,7 @@
 
   async function apply(c) {
     try {
-      document.head.append(st, fl);
+      document.head.append(st);
       sheets = sheets || await Promise.all([...document.querySelectorAll('link[rel=stylesheet]')]
         .filter(l => !/^(https?:)?\/\//.test(l.getAttribute('href')))
         .map(async l => ({ l, t: await fetch(l.href).then(r => r.text()) })));
@@ -166,6 +166,7 @@
         + (ED ? 'body.sr-text :is(h1,h2,h3,h4,h5,h6,p,span,a,li,dd,dt,strong,b,button,figcaption,small,label):hover{outline:1px dashed #2e5e4e;cursor:text}[contenteditable]{outline:2px solid #c86a3a!important}.sr-note{cursor:move;outline:1px dashed #c86a3a99}' : '.sr-note{pointer-events:none}');
       sheets.forEach(s => s.l.disabled = true);
       const fams = [c.hf, c.bf, c.hand, ...(c.textFonts || [])].filter(f => f && !NG.includes(f));
+      if (fams.length) document.head.append(fl);
       fl.href = fams.length ? 'https://fonts.googleapis.com/css2?' + fams.map(f => 'family=' + f.replace(/ /g, '+')).join('&') + '&display=swap' : '';
 
       document.querySelectorAll('.sr-x').forEach(e => e.remove());

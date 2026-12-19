@@ -62,3 +62,94 @@ body .intro-work {animation:arrive .45s ease-out}
 @media(prefers-reduced-motion:reduce) {
   html,body *,body *::before,body *::after {scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+/* Editorial type scale. Site CSS is also inlined by the Studio renderer. */
+@font-face{font-family:Plex;src:url('/assets/fonts/IBMPlexSans-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url('/assets/fonts/IBMPlexSans-SemiBold.ttf') format('truetype');font-weight:500 900;font-display:swap}
+:root{--reading:Plex,system-ui,sans-serif;--display:Georgia,'Times New Roman',serif}
+body{--ink:#142f31;--pine:#124e4c;--clay:#994021;--line:#d6d7ca;color:var(--ink);background:#f8f7f1;font:1.0625rem/1.65 var(--reading)}
+body :is(p,li,button,input,select,dt,dd,small,figcaption,.nav-link,.btn,.folio-label,.folio-links,.logo-subtitle,.journal-tag,.case-kicker,.research-kicker,.research-meta,.chapter-marker span){font-family:var(--reading)!important}
+body :is(h1,h2,h3,.logo-text,.section-title,.intro-work h1,.folio-contact h2,.folio-strip h2,.folio-about h2,.sr-block-heading h2,.project-card h3 a){font-family:var(--display)!important;letter-spacing:-.035em;font-weight:normal}
+body .header .logo-text{font-size:1.62rem;font-weight:bold}
+body .header .logo-subtitle{font-size:.84rem;letter-spacing:.02em;font-style:normal}
+body .navigation .nav-link{font-size:.875rem;letter-spacing:.015em;text-transform:none}
+body .header,body .header.scrolled{background:#f8f7f1fa}
+body .intro-work{width:96%;max-width:1320px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:4%;padding:clamp(36px,5vw,82px) 0}
+body .intro-work h1{font-size:clamp(2.6rem,4.75vw,5.15rem);line-height:1.04;margin:20px 0;letter-spacing:-.05em}
+body .intro-work em{font-style:italic;color:var(--clay)}
+body .intro-work p,body .folio-about p,body .folio-contact p{font-size:clamp(1.05rem,1.35vw,1.25rem);line-height:1.6;max-width:58ch}
+body .folio-label,body .project-grid .research-kicker,body .chapter-marker span{font-size:.8125rem;letter-spacing:.08em;font-weight:600}
+body .intro-work figure{transform:none;background:#123739;color:#fff;box-shadow:0 12px 30px #12373916;border-radius:12px;padding:0;overflow:hidden}
+body .intro-work figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:13px 18px;font-size:.96rem;line-height:1.45}
+body .intro-work figcaption a{color:white;font-weight:600}
+body .folio-links{font-size:1rem;gap:12px 22px}
+body .folio-links a,body .case-links a,body .navigation a.nav-link{display:inline-flex;min-height:44px;align-items:center}
+body .section-title,body .folio-about h2,body .folio-contact h2{font-size:clamp(2.25rem,4.2vw,4rem);text-transform:none;line-height:1.12}
+body .chapter-marker,body .notebook-mark{display:none}
+body .section-header{margin-bottom:26px}
+#projects .project-grid{gap:clamp(18px,2.5vw,34px)}
+body #projects .project-card h3,body .journal-entry h3{font-size:clamp(1.65rem,2.45vw,2.35rem);line-height:1.13}
+body #projects .project-card h3 a{color:var(--ink)}
+body #projects .project-card p,body .journal-entry p,body .journal-page p,body .development-timeline p{font-size:1.05rem;line-height:1.65;color:#334745}
+body #projects .project-card dd,body .project-card .research-card-summary{font-size:1rem;color:#344946}
+body .project-grid .project-card .btn{font-size:.9rem;min-height:44px}
+body #projects .project-research-content{display:flex;flex-direction:column;align-items:stretch;padding:clamp(18px,2vw,30px);gap:12px}
+body #projects .research-meta{margin-top:auto}
+body #projects .project-research-content .btn{align-self:flex-start}
+body .folio-strip small{font-size:.8rem;letter-spacing:.035em}
+body .folio-strip a,body .folio-contact a{text-decoration:underline;text-underline-offset:.25em}
+body .folio-contact a:focus-visible,body figcaption a:focus-visible{outline-color:#ffda94}
+body .sr-block-heading h2,body .sr-carousel-context h2{font-size:clamp(1.9rem,3.5vw,3.1rem);line-height:1.14}
+body .sr-project-block p,body .case-section p,body .sr-carousel-slide figcaption{font-size:1.08rem;line-height:1.7;max-width:68ch;margin-inline:auto}
+body .sr-carousel-slide figcaption{font-size:1rem;padding:14px 16px}
+body .sr-carousel-toolbar{flex-wrap:wrap}
+body .sr-carousel-toolbar button{min-width:44px;min-height:44px}
+body .sr-carousel-toolbar button[data-carousel-dot]{min-width:22px;min-height:22px}
+body .sr-project-block.sr-block-heading{padding-bottom:8px}
+body .sr-project-block.sr-block-paragraph{padding-top:8px}
+body .case-study-hero-copy h1{line-height:1.07}
+body a:focus-visible,body button:focus-visible,body input:focus-visible{outline:3px solid #994021;outline-offset:4px;box-shadow:0 0 0 4px white!important}
+body .project-card:focus-within{outline:2px solid var(--pine);outline-offset:3px}
+html{scroll-padding-top:90px}
+main>section{scroll-margin-top:0}
+@media(max-width:960px){
+  body .intro-work{grid-template-columns:1fr;gap:30px;max-width:720px}
+  body .intro-work h1{font-size:clamp(2rem,9vw,4.2rem)}
+  body .header .navigation .nav-list{gap:8px}
+  body .header .navigation .nav-link{font-size:.8rem}
+  body .header .logo-text{font-size:1.34rem}
+}
+@media(max-width:768px){
+  body .header .navigation .nav-link{font-size:1rem}
+  body .intro-work figcaption{font-size:.9rem;padding:12px}
+  body .intro-work p,body .folio-about p{font-size:1.025rem}
+  body .folio-links{font-size:.95rem}
+  body #projects .project-grid{grid-template-columns:minmax(0,1fr)}
+  body .folio-contact{padding:24px 16px}
+  body .folio-contact>a{font-size:1rem;overflow-wrap:anywhere}
+  body .sr-carousel-toolbar{justify-content:center}
+  body .section{padding-block:34px}
+}
+@media(forced-colors:active){body :is(button,.btn,.project-card,.intro-work a){border:1px solid ButtonText}}
+
+
+.expand-shot,.image-viewer button{font:600 1rem Plex,sans-serif;background:#124e4c;color:white;border:none;border-radius:6px;min-height:44px;padding:10px 18px;display:block;margin:14px auto}
+.image-viewer{margin:auto;padding:14px;border:0;border-radius:10px;background:#f8f7f1;color:#142f31;width:min(96vw,1660px);max-height:96vh}
+.image-viewer::backdrop{background:#041212e0}
+.image-viewer button{margin:0 0 12px auto}
+.image-viewer img{display:block;max-height:73vh;width:100%;object-fit:contain}
+.image-viewer p{text-align:center;margin:10px auto 0}
+
+body .case-study-page .case-study-hero-copy h1{font-size:clamp(2.3rem,4.2vw,4rem);line-height:1.06}
+body .case-study-page .case-study-hero-copy{padding:clamp(24px,3vw,42px)}
+body .case-study-page .case-study-hero{border-radius:12px;overflow:hidden;min-height:0!important}
+body .case-study-page .case-study-hero-image{background:#132d2b;min-height:0!important}
+body .case-study-page .case-study-hero-image img{display:block}
+body .sr-carousel-toolbar button[data-carousel-dot]{min-width:24px;min-height:24px}
+@media(min-width:961px){
+  body .case-study-page .case-study-hero{grid-template-columns:1.25fr 1fr}
+  body .case-study-page .case-study-hero-image img[src$="/court.webp"]{object-fit:cover!important}
+}
+@media(max-width:960px){
+  body .case-study-page .case-study-hero{grid-template-columns:minmax(0,1fr)!important}
+  body .case-study-page .case-study-hero-image{height:auto!important;aspect-ratio:16/9}
+}

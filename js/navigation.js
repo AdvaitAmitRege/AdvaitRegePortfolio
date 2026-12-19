@@ -64,3 +64,39 @@
     observe();
   }
 })();
+
+// Keep enlarged screenshots keyboard accessible with native dialog focus handling.
+(() => {
+  const viewer = document.createElement('dialog');
+  viewer.className = 'image-viewer';
+  viewer.setAttribute('aria-label', 'Expanded screenshot');
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.textContent = 'Close ×';
+  close.onclick = () => viewer.close();
+  const image = new Image();
+  const caption = document.createElement('p');
+  viewer.append(close, image, caption);
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  document.body.append(viewer);
+  document.addEventListener('portfolio-ready', () => {
+    document.querySelectorAll('.sr-photo-carousel').forEach(carousel => {
+      if (carousel.querySelector('.expand-shot')) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'expand-shot';
+      button.textContent = 'Enlarge image';
+      button.addEventListener('click', () => {
+        const slide = carousel.querySelector('.sr-carousel-slide.is-active');
+        const img = slide?.querySelector('img');
+        if (!img) return;
+        carousel.querySelector('.sr-carousel-autoplay[aria-pressed="true"]')?.click();
+        image.src = img.src;
+        image.alt = img.alt;
+        caption.textContent = slide.querySelector('figcaption')?.textContent || img.alt;
+        viewer.showModal();
+      });
+      carousel.append(button);
+    });
+  });
+})();
