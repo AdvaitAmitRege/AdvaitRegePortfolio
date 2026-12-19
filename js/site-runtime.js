@@ -60,17 +60,23 @@
       'beyond-guilt': ['Game Design'],
       'abandoned-temple': ['Level Design', 'Prototypes']
     };
-    const cats = categoryMap[p.id] || ['Game Design'];
-    const searchable = [p.title,p.tagline,p.genre,p.role,p.engine,...(p.tags||[]),...((p.categories)||[])].join(' ').toLowerCase();
+    const cats = [...(categoryMap[p.id] || ['Game Design'])];
+    if (/unity/i.test(p.engine)) cats.push('Unity');
+    if (/unreal/i.test(p.engine)) cats.push('Unreal Engine');
+    if (/^Completed/.test(p.status)) cats.push('Completed');
+    if (/^In development/.test(p.status)) cats.push('In development');
+    if (['beyond-guilt','four-player-circular-chess','lab-1995'].includes(p.id)) cats.push('Systems Design');
+    const searchable = [p.title,p.tagline,p.genre,p.role,p.engine,...cats,...(p.tags||[]),...((p.categories)||[])].join(' ').toLowerCase();
     const href = link(p);
+    const cardImage = p.thumbnail && p.thumbnailFor === p.cover ? p.thumbnail : p.cover;
     if (document.body.classList.contains('projects-index')) {
       return `<article class="project-card archive-project-card sr-x scrolled-in" data-category="${E(cats.join('|').toLowerCase())}" data-title="${E(p.title)}" data-search="${E(searchable)}">
-        <a class="archive-card-media" href="${href}" aria-label="View ${E(p.title)}"><img src="${E(U(p.cover))}" alt="${E(p.title)}" loading="lazy"><span class="archive-card-index">${String((window.__srProjectCardIndex = (window.__srProjectCardIndex || 0) + 1)).padStart(2,'0')}</span></a>
+        <a class="archive-card-media" href="${href}" aria-label="View ${E(p.title)}"><img src="${E(U(cardImage))}" alt="${E(p.title)}" loading="lazy"><span class="archive-card-index">${String((window.__srProjectCardIndex = (window.__srProjectCardIndex || 0) + 1)).padStart(2,'0')}</span></a>
         <div class="archive-card-body"><span class="research-kicker">${E(p.status || "Case study")}</span><h3><a href="${href}">${E(p.title)}</a></h3><p class="archive-card-tagline">${E(p.tagline || p.challenge || '')}</p><div class="archive-card-meta"><span>${E(p.role || 'Game Design')}</span><span>${E(p.engine || '')}</span></div><a href="${href}" class="archive-card-link">Explore project <span aria-hidden="true">↗</span></a></div>
       </article>`;
     }
     return `<article class="project-card project-research-page sr-x scrolled-in">
-      <a class="project-research-visual" href="${href}" aria-label="View ${E(p.title)}"><img class="research-image research-final" src="${E(U(p.cover))}" alt="${E(p.title)}" loading="lazy"><span class="research-image-index">Selected work</span></a>
+      <a class="project-research-visual" href="${href}" aria-label="View ${E(p.title)}"><img class="research-image research-final" src="${E(U(p.id === 'beyond-guilt' ? 'assets/images/BeyondGuilt/files.webp' : cardImage))}" alt="${E(p.title)}" loading="lazy"><span class="research-image-index">Selected work</span></a>
       <div class="project-research-content"><span class="research-kicker">${E(p.status || "Case study")}</span><h3><a href="${href}">${E(p.title)}</a></h3><p class="research-card-summary">${E(p.tagline || p.challenge || '')}</p>
       <dl class="research-meta"><div><dt>Role</dt><dd>${E(p.role)}</dd></div><div><dt>Engine</dt><dd>${E(p.engine)}</dd></div></dl>
       <a href="${href}" class="btn btn-project btn-small">View case study <span aria-hidden="true">↗</span></a></div>
@@ -195,7 +201,7 @@
       if (document.body.classList.contains('projects-index')) {
         const controls = document.querySelector('[data-project-filters]');
         if (controls) {
-          const groups = ['Game Design', 'Level Design', 'Tabletop', 'Prototypes', 'Industry Experience'];
+          const groups = ['Game Design', 'Level Design', 'Tabletop', 'Prototypes', 'Industry Experience', 'Systems Design', 'Unity', 'Unreal Engine', 'Completed', 'In development'];
           controls.innerHTML = `<label class="project-search-label"><span>Search projects</span><input type="search" data-project-search placeholder="Search title, genre, engine, or skill…" autocomplete="off"></label><div class="category-options" role="group" aria-label="Filter projects by category"><button class="category-btn active" type="button" data-project-category="all" aria-pressed="true">All projects</button>${groups.map(group=>`<button class="category-btn" type="button" data-project-category="${E(group.toLowerCase())}" aria-pressed="false">${E(group)}</button>`).join('')}</div><div class="project-filter-status"><p class="project-result-count" data-project-count aria-live="polite"></p><button class="project-clear-filters" type="button" data-project-clear hidden>Clear filters</button></div><p class="project-empty-state" data-project-empty hidden>No projects match these filters. Try another category or search term.</p>`;
           let activeCategory = 'all';
           const filter = () => { const q = controls.querySelector('[data-project-search]')?.value.toLowerCase().trim() || ''; let count=0; document.querySelectorAll('.project-grid .project-card').forEach(el=>{const cats=(el.dataset.category||'').toLowerCase().split('|'); const search=(el.dataset.search||el.textContent).toLowerCase(); const visible=(activeCategory==='all'||cats.includes(activeCategory))&&(!q||search.includes(q)); el.hidden=!visible; if(visible)count++;}); const counter=controls.querySelector('[data-project-count]'); if(counter)counter.textContent=`${count} of ${P.length} projects`; const empty=controls.querySelector('[data-project-empty]'); if(empty)empty.hidden=count!==0; const clear=controls.querySelector('[data-project-clear]'); if(clear)clear.hidden=activeCategory==='all'&&!q; };
@@ -218,7 +224,7 @@
       const cleanPath = new URLSearchParams(location.search).get('clean');
       if (p && cleanPath === '/projects/' + p.id + '/') history.replaceState({}, '', cleanPath);
       }
-      document.querySelectorAll('img').forEach((img, index) => { if (!img.closest('.hero, .case-study-hero, .header')) img.loading = 'lazy'; img.decoding = 'async'; if (!img.hasAttribute('alt')) img.alt = ''; });
+      document.querySelectorAll('img').forEach((img, index) => { if (!img.closest('.hero, .intro-work, .case-study-hero, .header')) img.loading = 'lazy'; img.decoding = 'async'; if (!img.hasAttribute('alt')) img.alt = ''; });
       window.__srCarouselTimers?.forEach(timerId => clearInterval(timerId));
       window.__srCarouselTimers = [];
       document.querySelectorAll('.sr-photo-carousel').forEach(carousel => {

@@ -14,6 +14,12 @@
     <link rel="stylesheet" href="css/portfolio.css">
     <link rel="stylesheet" href="css/shared.css">
     <link rel="preload" href="/assets/fonts/IBMPlexSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="css/experience.css">
+    <meta property="og:title" content="Advait Rege · Game &amp; Level Designer">
+    <meta property="og:description" content="Explore Unity and Unreal projects, play a judgment case and inspect a level layout.">
+    <meta property="og:image" content="https://advaitrege.design/assets/images/BeyondGuilt/court.webp">
+    <meta property="og:url" content="https://advaitrege.design/">
+    <meta property="og:type" content="website">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a><a class="back-top" href="#top" aria-label="Back to top" hidden>↑</a>
@@ -61,13 +67,24 @@
   <div>
     <strong class="folio-label">Advait Rege / Pune, India</strong>
     <h1>Game Designer<br><em>&amp; Level Designer</em></h1>
-    <p>I designed simulation and FPS levels at Xorbix Studios. Now I’m building <a href="project.html?p=beyond-guilt">Beyond Guilt</a>, a courtroom game about judging souls in the afterlife.</p>
+    <p>I design levels and gameplay systems in Unity and Unreal Engine 5. At Xorbix Studios, I worked on simulation and FPS levels. Now I’m building <a href="project.html?p=beyond-guilt">Beyond Guilt</a>, a courtroom game about judging souls in the afterlife.</p>
     <div class="folio-links"><a href="#projects">Explore work ↓</a><a data-resume-download href="assets/docs/Advait-Rege-Resume.pdf">Download résumé</a></div>
   </div>
-  <figure>
-    <video controls playsinline preload="metadata" poster="assets/images/AbandonedTemple/abandoned-temple-topdown.jpg" aria-label="Abandoned Temple level walkthrough" src="assets/images/AbandonedTemple/abandoned-temple-gameplay.mp4"></video>
-    <figcaption><a href="project.html?p=abandoned-temple">Abandoned Temple ↗</a><span>Level walkthrough · 35 sec</span></figcaption>
+  <figure class="spotlight">
+    <div class="still">
+      <img src="assets/images/BeyondGuilt/court.webp" fetchpriority="high" width="1600" height="900" alt="The judge faces a soul across the desk">
+      <span>Unity 6 · Development build 0.1.0</span>
+    </div>
+    <figcaption><strong>Beyond Guilt</strong><a href="project.html?p=beyond-guilt#demo">Try a case →</a></figcaption>
+    <div class="shot-picker" role="group" aria-label="Gameplay screenshots">
+      <button type="button" aria-pressed="true">At the bench</button>
+      <button type="button" aria-pressed="false">Investigate</button>
+      <button type="button" aria-pressed="false">Judge</button>
+      <button type="button" aria-pressed="false">Sentence</button>
+    </div>
+    <span class="shot-label" aria-live="polite" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">At the bench</span>
   </figure>
+
 </section>
 <!-- Projects Section -->
         <section id="projects" class="section projects">
@@ -94,8 +111,8 @@
 
 <section id="skills" class="folio-strip">
   <h2>Design practice</h2>
-  <a href="project.html?p=abandoned-temple">Player guidance ↗<small>Abandoned Temple</small></a>
-  <a href="project.html?p=beyond-guilt">Systems design ↗<small>Beyond Guilt · Design document</small></a>
+  <a href="project.html?p=abandoned-temple#map">Player guidance ↗<small>Abandoned Temple · Interactive map</small></a>
+  <a href="project.html?p=beyond-guilt#implementation">Technical design ↗<small>Beyond Guilt · Judgment system</small></a>
   <a href="project.html?p=four-player-circular-chess">Physical prototyping ↗<small>Four-Player Circular Chess</small></a>
 </section>
 <section id="about" class="folio-about">
@@ -164,12 +181,13 @@
   <h2>Let’s work together</h2>
   <p>I’m based in Pune, India. Get in touch about game design and level design roles.</p>
   <a href="mailto:advaitrege.business@gmail.com">advaitrege.business@gmail.com</a>
-  <div class="folio-links"><a href="https://www.linkedin.com/in/advaitrege/">LinkedIn ↗</a><a href="https://github.com/advaitamitrege">GitHub ↗</a><a href="assets/docs/Advait-Rege-Resume.pdf" data-resume-download>Download résumé</a></div>
+  <div class="folio-links"><button type="button" data-copy-email aria-live="polite">Copy email</button><a href="https://www.linkedin.com/in/advaitrege/">LinkedIn ↗</a><a href="https://github.com/advaitamitrege">GitHub ↗</a><a href="assets/docs/Advait-Rege-Resume.pdf" data-resume-download>Download résumé</a></div>
 </section>
 </main>
 </div>
 <!-- Scripts -->
     <script src="js/navigation.js"></script>
+  <script src="js/experience.js"></script>
     <script src="js/journal-expand.js"></script>
     <script src="js/journal-data.js"></script>
     <script src="js/site-runtime.js"></script>

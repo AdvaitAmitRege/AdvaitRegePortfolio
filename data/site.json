@@ -320,7 +320,9 @@
         "Level Design",
         "Internship",
         "Unreal Engine 5"
-      ]
+      ],
+      "thumbnail": "assets/images/cards/railway-simulator.webp",
+      "thumbnailFor": "assets/images/TrainSim/TS_1.webp"
     },
     {
       "id": "fps-shooter",
@@ -423,7 +425,9 @@
         "Level Design",
         "Internship",
         "FPS"
-      ]
+      ],
+      "thumbnail": "assets/images/cards/fps-shooter.webp",
+      "thumbnailFor": "assets/images/FPS/FPS_1.webp"
     },
     {
       "id": "the-wrong-floor",
@@ -616,7 +620,9 @@
         "Gameplay Systems",
         "Unreal Engine 5",
         "Solo Development"
-      ]
+      ],
+      "thumbnail": "assets/images/cards/lab-1995.webp",
+      "thumbnailFor": "assets/images/Lab1995/Lab1995_0.webp"
     },
     {
       "id": "abandoned-temple",
@@ -756,7 +762,9 @@
           "reveal": "fade",
           "text": "This prototype is a compact example of level-design thinking under constraints: identify the focal point, arrange the route, and communicate the intended flow before investing in a larger production pass."
         }
-      ]
+      ],
+      "thumbnail": "assets/images/cards/abandoned-temple.webp",
+      "thumbnailFor": "assets/images/AbandonedTemple/abandoned-temple-topdown.jpg"
     },
     {
       "id": "four-player-circular-chess",
@@ -936,7 +944,9 @@
         "Game Design",
         "Physical Prototyping",
         "Tabletop Games"
-      ]
+      ],
+      "thumbnail": "assets/images/cards/four-player-circular-chess.webp",
+      "thumbnailFor": "assets/images/CircularChess/circular-chess-play-setup.webp"
     },
     {
       "id": "the-fleshbound-curse",
@@ -1063,7 +1073,9 @@
         "Unreal Engine 5",
         "Solo Development",
         "Learning Project"
-      ]
+      ],
+      "thumbnail": "assets/images/cards/the-fleshbound-curse.webp",
+      "thumbnailFor": "assets/images/TheFleshboundCurse/TFC_1.jpg"
     }
   ],
   "notes": [],
