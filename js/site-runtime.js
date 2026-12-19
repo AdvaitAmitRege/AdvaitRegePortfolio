@@ -1,7 +1,7 @@
 /* site-runtime.js — applies data/site.json (theme, journal, projects, notes) to every page. */
 (() => {
   const R = document.currentScript.src.replace(/js\/site-runtime\.js.*$/, '');
-  const ED = top !== window && top.__srAdmin; // inside the admin preview
+  const ED = top !== window && document.referrer.startsWith(location.origin + '/') && top.__srAdmin; // inside the admin preview
   const M = { accent: '#C86A3A', sec: '#2E5E4E', bg: '#F6F4EF', text: '#1E1E1E', muted: '#58677C', surface: '#FFFDFC' };
   const NG = ['Clash Display', 'General Sans']; // served by Fontshare, not Google
   const E = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -20,8 +20,29 @@
   const st = document.createElement('style'), fl = document.createElement('link');
   fl.rel = 'stylesheet';
   let sheets;
-  document.documentElement.style.visibility = 'hidden';
-  setTimeout(() => document.documentElement.style.visibility = '', 2500);
+  // Resolve content links from the site root, including locally hosted PDFs.
+  const publicLink = value => {
+    const raw = String(value || '').trim();
+    if (!raw || raw.startsWith('#')) return raw || '#';
+    try {
+      const url = new URL(raw, R);
+      return ['https:', 'http:', 'mailto:', 'tel:'].includes(url.protocol) ? url.href : '#';
+    } catch { return '#'; }
+  };
+  const inlineText = html => {
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    const copy = node => {
+      if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(node.data);
+      const tag = node.localName;
+      const out = ['b','i','strong','em','br','span','u','small','a'].includes(tag)
+        ? document.createElement(tag) : document.createDocumentFragment();
+      if (tag === 'a') out.href = publicLink(node.getAttribute('href'));
+      out.append(...Array.from(node.childNodes, copy));
+      return out;
+    };
+    return copy(template.content);
+  };
 
   const jEntry = (j, a) => a
     ? `<article class="journal-archive-entry sr-x"><div class="journal-entry-header"><span>${E(j.label)}</span><span>${E(j.date)}</span></div><h2>${E(j.title)}</h2><p>${E(j.excerpt)}</p><span class="journal-tag">${E(j.tag)}</span></article>`
@@ -94,12 +115,12 @@
       return `${blockOpen(b,index,'sr-block-carousel')}<div class="sr-carousel-context">${b.eyebrow ? `<span class="sr-carousel-eyebrow">${E(b.eyebrow)}</span>` : ''}${b.heading ? `<h2 style="${textStyle(b.headingStyle)}">${E(b.heading)}</h2>` : ''}${b.description ? `<p style="${textStyle(b.descriptionStyle)}">${E(b.description)}</p>` : ''}</div><div class="sr-photo-carousel" data-animation="${animation}" data-auto-scroll="${b.autoScroll ? 'true' : 'false'}" data-interval="${n(b.interval,5,2,30)}" aria-label="${E(b.heading || b.eyebrow || 'Project image carousel')}"><div class="sr-carousel-viewport"><div class="sr-carousel-track" data-animation="${animation}">${slides}</div>${b.showArrows !== false ? '<button class="sr-carousel-arrow sr-carousel-prev" type="button" aria-label="Previous image">←</button><button class="sr-carousel-arrow sr-carousel-next" type="button" aria-label="Next image">→</button>' : ''}</div><div class="sr-carousel-toolbar">${b.showDots !== false ? `<div class="sr-carousel-dots" role="tablist">${images.map((image, slideIndex) => `<button type="button" data-carousel-dot="${slideIndex}" aria-label="Show image ${slideIndex + 1}"${slideIndex === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div>` : '<span></span>'}<button class="sr-carousel-autoplay" type="button" aria-pressed="${b.autoScroll ? 'true' : 'false'}">${b.autoScroll ? 'Pause auto-scroll' : 'Auto-scroll'}</button></div></div></section>`;
     }
     if (type === 'quote') return `${blockOpen(b,index,'sr-block-quote')}<blockquote><p style="${textStyle(b.style)}">“${E(b.text)}”</p>${b.attribution ? `<cite>${E(b.attribution)}</cite>` : ''}</blockquote></section>`;
-    if (type === 'button') { const href = String(b.url || '#').trim(); const safeHref = /^(https?:\/\/|mailto:|tel:|\/|#|[\w.-]+\.html(?:[?#].*)?$)/i.test(href) ? href : '#'; return `${blockOpen(b,index,'sr-block-button')}<div style="text-align:${['left','center','right'].includes(b.align) ? b.align : 'left'}"><a class="sr-content-button sr-button-${['solid','outline','text'].includes(b.variant) ? b.variant : 'solid'}" href="${E(safeHref)}">${E(b.text || 'Learn more')} ↗</a></div></section>`; }
+    if (type === 'button') { const href = String(b.url || '#').trim(); const safeHref = publicLink(href); return `${blockOpen(b,index,'sr-block-button')}<div style="text-align:${['left','center','right'].includes(b.align) ? b.align : 'left'}"><a class="sr-content-button sr-button-${['solid','outline','text'].includes(b.variant) ? b.variant : 'solid'}" href="${E(safeHref)}">${E(b.text || 'Learn more')} ↗</a></div></section>`; }
     if (type === 'divider') return `${blockOpen(b,index,'sr-block-divider')}<hr style="width:${n(b.width,100,10,100)}%;border:0;border-top:1px solid ${/^#[\da-f]{6}$/i.test(b.color || '') ? b.color : '#d8d4cb'};margin:0 auto"></section>`;
     if (type === 'spacer') return `<div data-block-index="${index}" class="sr-project-block sr-block-spacer" aria-hidden="true" style="height:${n(b.height,64,8,400)}px;padding:0;${blockLayout(b)}"></div>`;
     return '';
   };
-  const page = p => {
+  const page = (p, next) => {
     const facts = [['Genre', p.genre], ['Role', p.role], ['Engine', p.engine], ['Scope', p.duration], ['Platform', p.platform]].filter(f => f[1]).map(f => `<div><dt>${f[0]}</dt><dd>${E(f[1])}</dd></div>`).join('');
     const banner = p.banner || {};
     const bannerSrc = banner.src || p.cover;
@@ -113,7 +134,7 @@
       + designFields
       + (gallery ? `<section class="case-section"><div class="iteration-grid">${gallery}</div></section>` : '')
       + (lessons ? `<section class="case-section lessons-section"><div class="lesson-list">${lessons}</div></section>` : '')
-      + `<section class="case-section"><a class="case-back-link" href="${R}projects.html">Back to all projects →</a></section>`;
+      + `<nav class="case-links" aria-label="Project navigation"><a href="${R}projects.html">← All projects</a>${next && next !== p ? `<a href="${link(next)}">Next · ${E(next.title)} →</a>` : ""}</nav>`;
   };
 
   async function apply(c) {
@@ -161,13 +182,13 @@
         timelineHost.classList.remove('timeline-layout-snake','timeline-layout-wavy','timeline-layout-vertical');
         timelineHost.classList.add('timeline-layout-' + (['snake','wavy','vertical'].includes(c.timelineLayout) ? c.timelineLayout : 'snake'));
         const items = Array.isArray(c.timeline) ? [...c.timeline] : [];
-        timelineHost.innerHTML = items.sort((a,b) => String(a.sortDate || a.date || '').localeCompare(String(b.sortDate || b.date || ''))).map((item, i) => `<article class="timeline-item" data-timeline-id="${E(item.id || `timeline-${i + 1}`)}" data-kind="${E(item.type || 'milestone')}"><span class="timeline-marker" aria-hidden="true"></span><div class="timeline-card"><div class="timeline-meta"><span>${E(item.date || '')}</span><span>${E(item.type || 'milestone')}</span></div><h3>${E(item.title || 'Milestone')}</h3><p>${E(item.description || '')}</p>${(item.tags || []).length ? `<div class="timeline-tags">${item.tags.map(tag=>`<span>${E(tag)}</span>`).join('')}</div>` : ''}${item.url ? `<p class="timeline-related"><a href="${E(U(item.url))}" target="_blank" rel="noopener noreferrer">Related work ↗</a></p>` : ''}</div></article>`).join('') || '<p class="timeline-empty">Development milestones will appear here.</p>';
+        timelineHost.innerHTML = items.sort((a,b) => String(a.sortDate || a.date || '').localeCompare(String(b.sortDate || b.date || ''))).map((item, i) => `<article class="timeline-item" data-timeline-id="${E(item.id || `timeline-${i + 1}`)}" data-kind="${E(item.type || 'milestone')}"><span class="timeline-marker" aria-hidden="true"></span><div class="timeline-card"><div class="timeline-meta"><span>${E(item.date || '')}</span><span>${E(item.type || 'milestone')}</span></div><h3>${E(item.title || 'Milestone')}</h3><p>${E(item.description || '')}</p>${(item.tags || []).length ? `<div class="timeline-tags">${item.tags.map(tag=>`<span>${E(tag)}</span>`).join('')}</div>` : ''}${item.url ? `<p class="timeline-related"><a href="${E(publicLink(item.url))}" target="_blank" rel="noopener noreferrer">Related work ↗</a></p>` : ''}</div></article>`).join('') || '<p class="timeline-empty">Development milestones will appear here.</p>';
       }
       const resumeLinks = document.querySelectorAll('[data-resume-download]');
       resumeLinks.forEach(a => {
         const resume = c.resume || {};
-        if (resume.dataUrl) { a.href = resume.dataUrl; a.download = resume.fileName || 'resume.pdf'; a.classList.remove('is-disabled'); }
-        else if (resume.url) { a.href = U(resume.url); a.setAttribute('download', resume.fileName || 'resume.pdf'); a.classList.remove('is-disabled'); }
+        if (/^data:application\/pdf;base64,/i.test(resume.dataUrl)) { a.href = resume.dataUrl; a.download = resume.fileName || 'resume.pdf'; a.classList.remove('is-disabled'); }
+        else if (resume.url) { a.href = publicLink(resume.url); a.setAttribute('download', resume.fileName || 'resume.pdf'); a.classList.remove('is-disabled'); }
         else { a.href = '#'; a.classList.add('is-disabled'); a.title = 'Add a resume PDF in Studio'; }
       });
       if (document.body.classList.contains('projects-index')) {
@@ -192,9 +213,9 @@
           description.content = p.tagline;
           document.head.append(description);
         }
-        app.innerHTML = p ? page(p) : '<p>Project not found.</p>';
+        app.innerHTML = p ? page(p, P[(P.indexOf(p)+1) % P.length]) : '<p>Project not found.</p>';
       const cleanPath = new URLSearchParams(location.search).get('clean');
-      if (p && cleanPath && cleanPath.startsWith('/projects/') && cleanPath.endsWith('/')) history.replaceState({}, '', cleanPath);
+      if (p && cleanPath === '/projects/' + p.id + '/') history.replaceState({}, '', cleanPath);
       }
       document.querySelectorAll('img').forEach((img, index) => { if (!img.closest('.hero, .case-study-hero, .header')) img.loading = 'lazy'; img.decoding = 'async'; if (!img.hasAttribute('alt')) img.alt = ''; });
       window.__srCarouselTimers?.forEach(timerId => clearInterval(timerId));
@@ -206,7 +227,7 @@
         const prev = carousel.querySelector('.sr-carousel-prev'), next = carousel.querySelector('.sr-carousel-next');
         const toggle = carousel.querySelector('.sr-carousel-autoplay');
         if (!track || !slides.length) return;
-        let index = 0, startX = 0, timer = null, playing = carousel.dataset.autoScroll === 'true';
+        let index = 0, startX = 0, timer = null, playing = carousel.dataset.autoScroll === 'true' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
         const animation = carousel.dataset.animation || 'slide';
         const interval = n(carousel.dataset.interval, 5, 2, 30) * 1000;
         const show = nextIndex => {
@@ -232,7 +253,7 @@
       });
       (c.notes || []).filter(n => n.page === key()).forEach(n => document.body.insertAdjacentHTML('beforeend',
         `<div class="sr-note sr-x" data-id="${n.id}" style="left:${n.x}%;top:${n.y}px;${n.type === 'draw' ? `width:${n.size || 300}px;max-width:none;` : `font-size:${n.size || 28}px;`}color:${n.color || '#c86a3a'};transform:rotate(${n.rot || 0}deg)">${n.type === 'draw' ? n.svg : E(n.text)}</div>`));
-      (c.texts || []).filter(t => t.page === key()).forEach(t => { const el = find(t.p); if (el && el.innerHTML !== t.h) el.innerHTML = t.h; });
+      (c.texts || []).filter(t => t.page === key()).forEach(t => { const el = find(t.p); if (el && el.innerHTML !== t.h) el.replaceChildren(inlineText(t.h)); });
       window.bindJournalExpand?.();
       if (ED) document.querySelectorAll('.sr-note').forEach(el => el.onmousedown = e => {
         e.preventDefault();
@@ -240,7 +261,7 @@
         document.onmousemove = m => { el.style.left = ((m.clientX - ox) / document.body.offsetWidth * 100) + '%'; el.style.top = (m.clientY + scrollY - oy) + 'px'; };
         document.onmouseup = () => { document.onmousemove = document.onmouseup = null; top.__srMove(el.dataset.id, parseFloat(el.style.left), parseInt(el.style.top)); };
       });
-    } finally { document.documentElement.style.visibility = ''; }
+    } finally { document.dispatchEvent(new Event('portfolio-ready')); }
   }
 
   if (ED) document.addEventListener('click', e => {
@@ -261,7 +282,9 @@
   window.__sr = { apply };
   (async () => {
     let c = null;
-    try { c = ED ? top.__srCfg() : await fetch(R + 'data/site.json?' + Date.now()).then(r => r.json()); } catch (e) {}
-    if (c) await apply(c); else document.documentElement.style.visibility = '';
+    try { c = ED ? top.__srCfg() : await fetch(R + 'data/site.json', {cache:'no-cache'}).then(r => r.json()); } catch (e) {}
+    if (c) await apply(c);
+    else document.querySelector('#sr-app, .project-grid')?.insertAdjacentHTML('afterbegin',
+      '<p role="alert">Project details could not load. Please refresh the page.</p>');
   })();
 })();

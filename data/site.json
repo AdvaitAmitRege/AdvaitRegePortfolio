@@ -1,11 +1,11 @@
 {
   "c": {
-    "accent": "#C86A3A",
-    "sec": "#2E5E4E",
-    "bg": "#F6F4EF",
-    "text": "#1E1E1E",
-    "muted": "#58677C",
-    "surface": "#FFFDFC"
+    "accent": "#AA4424",
+    "sec": "#174D43",
+    "bg": "#F8F6EF",
+    "text": "#192C29",
+    "muted": "#465A55",
+    "surface": "#FFFEFA"
   },
   "hf": "Clash Display",
   "bf": "Sora",
@@ -109,7 +109,7 @@
           "showArrows": true,
           "showDots": true,
           "showCaptions": true,
-          "autoplay": false
+          "autoScroll": false
         }
       ],
       "sourcePage": "legacy-project-pages/Railway-Simulator.html",
@@ -212,7 +212,7 @@
           "showArrows": true,
           "showDots": true,
           "showCaptions": true,
-          "autoplay": false
+          "autoScroll": false
         }
       ],
       "sourcePage": "legacy-project-pages/FPS-Shooter.html",
@@ -310,7 +310,7 @@
           "showArrows": true,
           "showDots": true,
           "showCaptions": true,
-          "autoplay": false
+          "autoScroll": false
         }
       ],
       "sourcePage": "legacy-project-pages/the-wrong-floor.html",
@@ -404,7 +404,7 @@
           "showArrows": true,
           "showDots": true,
           "showCaptions": true,
-          "autoplay": false
+          "autoScroll": false
         }
       ],
       "sourcePage": "legacy-project-pages/lab-1995.html",
@@ -506,7 +506,8 @@
           "fit": "contain",
           "showArrows": true,
           "showDots": true,
-          "showCaptions": true
+          "showCaptions": true,
+          "autoScroll": false
         },
         {
           "type": "heading",
@@ -998,7 +999,8 @@
           "fit": "contain",
           "showArrows": true,
           "showDots": true,
-          "showCaptions": true
+          "showCaptions": true,
+          "autoScroll": false
         },
         {
           "type": "heading",

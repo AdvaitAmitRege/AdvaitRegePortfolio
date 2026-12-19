@@ -7,7 +7,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const modal = backdrop.querySelector('.journal-modal');
   const content = backdrop.querySelector('.journal-modal-content');
+  let opener;
   const close = () => {
+    opener?.focus({preventScroll:true});
     backdrop.hidden = true;
     document.body.classList.remove('journal-modal-open');
   };
@@ -15,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const bindButtons = (root = document) => root.querySelectorAll('.journal-expand:not([data-bound])').forEach(button => {
     button.dataset.bound = 'true';
     const openCard = event => {
-      event.stopPropagation();
+      opener = button; event.stopPropagation();
       const clone = button.closest('.journal-entry').cloneNode(true);
       clone.querySelector('.journal-expand')?.remove();
       clone.querySelector('.journal-expanded')?.removeAttribute('hidden');
@@ -39,6 +41,15 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   backdrop.querySelector('.journal-modal-close').addEventListener('click', close);
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !backdrop.hidden) close();
+    if (backdrop.hidden) return;
+    if (event.key === 'Escape') close();
+    if (event.key === 'Tab') {
+      const items = modal.querySelectorAll('button, a[href]');
+      const first = items[0], last = items[items.length - 1];
+      if (document.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    }
   });
 });

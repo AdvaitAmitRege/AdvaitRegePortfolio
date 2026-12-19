@@ -1,0 +1,64 @@
+/* Shared public page styles */
+body {
+  --ink:#192c29; --pine:#174d43; --clay:#aa4424; --line:#d9d9cf;
+  background:#f8f6ef;color:var(--ink)
+}
+html {scroll-padding-top:92px}
+body :focus-visible {outline:3px solid #ba4b23;outline-offset:4px}
+body .cursor,body .cursor-follower,.background-elements {display:none!important}
+html body,body * {cursor:auto}
+body :is(a,button,summary,button *,a *,[role=button],.journal-entry) {cursor:pointer!important}
+body .back-top[hidden] {display:none!important}
+body .section {opacity:1;transform:none;padding-block:clamp(40px,5vw,80px)}
+body .header,body .header.scrolled {
+  position:sticky;top:0;z-index:1000;background:#f8f6eff7;border-bottom:1px solid var(--line);
+  padding:0!important;transition:box-shadow .25s
+}
+body .header.scrolled {box-shadow:0 4px 20px #142d2710}
+body .header .header-content {min-height:78px;padding:10px 2%;max-width:1320px;margin:auto;gap:12px}
+body .header .logo-text {color:var(--ink);font-size:1.45rem}
+body .header .logo-subtitle {color:var(--pine)}
+body .navigation .nav-link {font-size:12px;letter-spacing:.045em;color:#374c48;text-decoration:none}
+body .navigation .nav-link:is(:hover,[aria-current]) {color:var(--clay)}
+body .navigation .nav-link[aria-current] {text-decoration:underline;text-underline-offset:7px}
+body .navigation .nav-link::after {display:none}
+body .menu-toggle {border:0;background:none}
+body .navigation .nav-contact,.back-top,body .btn.btn-primary,body .btn.btn-project,.intro-work .folio-links a:first-child {
+  color:#fff!important;background:var(--pine)!important;border:0;border-radius:6px;
+  padding:12px 18px;box-shadow:none!important;transition:background-color .2s,transform .2s
+}
+body .navigation .nav-contact:hover,body .btn.btn-primary:hover,body .btn.btn-project:hover,.intro-work .folio-links a:first-child:hover,.back-top:hover {background:var(--clay)!important;transform:translateY(-2px)}
+body .btn::before,body .btn::after {display:none}
+.back-top {position:fixed;right:18px;bottom:18px;z-index:50;text-decoration:none;font-size:20px}
+.skip {position:fixed;top:-160px;left:10px;padding:14px;background:white;color:#142d27;z-index:2000}
+.skip:focus {top:10px}
+body .section-title {font-size:clamp(30px,4vw,54px);letter-spacing:-.035em;color:var(--ink)}
+body .project-grid .project-card {border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fffefa;box-shadow:0 6px 22px #1f312909;transition:box-shadow .25s}
+body .project-grid .project-card:hover {box-shadow:0 10px 28px #1f312915}
+body .project-grid .project-card :is(.research-kicker,dt) {color:var(--clay)}
+body .project-grid .research-image-index {display:none}
+body .folio-strip {background:#e7eee7;border-radius:10px;padding:32px}
+body .folio-strip a {text-decoration:none;font-weight:600}
+body .folio-strip a:hover {color:var(--clay)}
+body .folio-contact {background:#153f38;color:white;border-radius:14px;padding:clamp(24px,5vw,70px);margin-bottom:45px}
+body .folio-contact :is(h2,p,a) {color:#fffdf6}
+body .folio-contact a:hover {color:#ffd4ad}
+body .case-back-link {color:var(--pine)}
+body .case-links {display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:48px auto;max-width:980px;padding:24px 0;border-top:1px solid var(--line)}
+body .case-links a {color:var(--pine);font-weight:600}
+body .intro-work {animation:arrive .45s ease-out}
+@keyframes arrive {from{opacity:.65;transform:translateY(8px)}}
+@media(min-width:769px) and (max-width:1050px) {
+  body .header .navigation .nav-list {gap:10px;flex-wrap:wrap}
+  body .header .navigation .nav-link {font-size:10px}
+}
+@media(max-width:768px) {
+  body .header .header-content {min-height:68px}
+  body .header .navigation.active .nav-list {width:100%;align-items:stretch;gap:2px}
+  body .navigation .nav-link {width:100%;min-height:44px;padding-left:14px}
+  body .header .navigation.active {box-shadow:0 16px 24px #162d2720;animation:arrive .2s ease-out}
+  .back-top {right:10px;bottom:10px;padding:10px 14px}
+}
+@media(prefers-reduced-motion:reduce) {
+  html,body *,body *::before,body *::after {scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
