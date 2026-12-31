@@ -7,10 +7,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const modal = backdrop.querySelector('.journal-modal');
   const content = backdrop.querySelector('.journal-modal-content');
+  const page = document.querySelector('.container');
   let opener;
   const close = () => {
-    opener?.focus({preventScroll:true});
     backdrop.hidden = true;
+    if (page) page.inert = false;
+    opener?.focus({preventScroll:true});
     document.body.classList.remove('journal-modal-open');
   };
 
@@ -24,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const heading = clone.querySelector('h3');
       if (heading) heading.id = 'journal-modal-title';
       content.replaceChildren(clone);
+      if (page) page.inert = true;
       backdrop.hidden = false;
       document.body.classList.add('journal-modal-open');
       modal.querySelector('.journal-modal-close').focus();

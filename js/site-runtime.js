@@ -48,15 +48,13 @@
     return copy(template.content);
   };
 
-  const jEntry = (j, a) => a
-    ? `<article class="journal-archive-entry sr-x"><div class="journal-entry-header"><span>${E(j.label)}</span><span>${E(j.date)}</span></div><h2>${E(j.title)}</h2><p>${E(j.excerpt)}</p><span class="journal-tag">${E(j.tag)}</span></article>`
-    : `<article class="journal-entry sr-x"><div class="journal-entry-header"><span>${E(j.label)}</span><span>${E(j.date)}</span></div><h3>${E(j.title)}</h3><div class="journal-arrow">↓</div><p>${E(j.excerpt)}</p><span class="journal-tag">${E(j.tag)}</span><button class="journal-expand" type="button">READ MORE <span>+</span></button><div class="journal-expanded" hidden><p>${E(j.more || j.excerpt)}</p></div></article>`;
+  const jEntry = (j, archive) => window.journalEntry(j, archive, E);
 
   const link = p => R + 'work/' + encodeURIComponent(p.id) + '/';
-  const card = p => {
+  const card = (p, feature) => {
     const categoryMap = {
       'lab-1995': ['Game Design'],
-      'the-wrong-floor': ['Game Design', 'Level Design', 'Prototypes'],
+      'the-wrong-floor': ['Systems Design', 'Game Design', 'Level Design', 'Prototypes'],
       'four-player-circular-chess': ['Tabletop'],
       'railway-simulator': ['Level Design', 'Industry Experience'],
       'fps-shooter': ['Level Design', 'Industry Experience'],
@@ -66,24 +64,28 @@
     };
     const cats = [...(categoryMap[p.id] || ['Game Design'])];
     if (/unity/i.test(p.engine)) cats.push('Unity');
-    if (/unreal/i.test(p.engine)) cats.push('Unreal Engine');
+    if (/unreal/i.test(p.engine)) cats.push('Unreal Engine','UE5');
     if (/^Completed/.test(p.status)) cats.push('Completed');
     if (/^In development/.test(p.status)) cats.push('In development');
     if (['beyond-guilt','four-player-circular-chess','lab-1995'].includes(p.id)) cats.push('Systems Design');
-    const searchable = [p.title,p.tagline,p.genre,p.role,p.engine,...cats,...(p.tags||[]),...((p.categories)||[])].join(' ').toLowerCase();
+    if (p.id === 'beyond-guilt') cats.push('C#','C sharp');
+    const searchable = [p.status,p.title,p.tagline,p.genre,p.role,p.engine,...cats,...(p.tags||[]),...((p.categories)||[])].join(' ').toLowerCase();
     const href = link(p);
     const cardImage = p.thumbnail && p.thumbnailFor === p.cover ? p.thumbnail : p.cover;
     if (document.body.classList.contains('projects-index')) {
       return `<article class="project-card archive-project-card sr-x scrolled-in" data-category="${E(cats.join('|').toLowerCase())}" data-title="${E(p.title)}" data-search="${E(searchable)}">
-        <a class="archive-card-media" href="${href}" aria-label="View ${E(p.title)}"><img src="${E(U(cardImage))}" alt="${E(p.title)}" loading="lazy"><span class="archive-card-index">${String((window.__srProjectCardIndex = (window.__srProjectCardIndex || 0) + 1)).padStart(2,'0')}</span></a>
-        <div class="archive-card-body"><span class="research-kicker">${E(p.status || "Case study")}</span><h3><a href="${href}">${E(p.title)}</a></h3><p class="archive-card-tagline">${E(p.tagline || p.challenge || '')}</p><div class="archive-card-meta"><span>${E(p.role || 'Game Design')}</span><span>${E(p.engine || '')}</span></div><a href="${href}" class="archive-card-link">Explore project <span aria-hidden="true">↗</span></a></div>
+        <div class="archive-card-media"><img src="${E(U(cardImage))}" alt="" loading="lazy"></div>
+        <div class="archive-card-body"><span class="research-kicker">${E(p.status || "Case study")}</span><h3><a href="${href}">${E(p.title)}</a></h3><p class="archive-card-tagline">${E(p.tagline?.replace(p.status + " · ", "") || p.challenge || "")}</p><div class="archive-card-meta"><span>${E(p.role || 'Game Design')}</span><span>${E(p.engine || '')}</span></div><span aria-hidden="true" class="archive-card-link">Explore project ↗</span></div>
       </article>`;
     }
-    return `<article class="project-card project-research-page sr-x scrolled-in">
-      <a class="project-research-visual" href="${href}" aria-label="View ${E(p.title)}"><img class="research-image research-final" src="${E(U(cardImage))}" alt="${E(p.title)}" loading="lazy"><span class="research-image-index">Selected work</span></a>
-      <div class="project-research-content"><span class="research-kicker">${E(p.status || "Case study")}</span><h3><a href="${href}">${E(p.title)}</a></h3><p class="research-card-summary">${E(p.tagline || p.challenge || '')}</p>
-      <dl class="research-meta"><div><dt>Role</dt><dd>${E(p.role)}</dd></div><div><dt>Engine</dt><dd>${E(p.engine)}</dd></div></dl>
-      <a href="${href}" class="btn btn-project btn-small">View case study <span aria-hidden="true">↗</span></a></div>
+    return `<article class="project-card selected-case sr-x scrolled-in">
+      <div class="selected-image"><img src="${E(U(feature.image || cardImage))}" alt="${E(feature.alt)}" loading="lazy" width="640" height="360"></div>
+      <div class="selected-caption">
+        <span class="selected-label">${E(feature.label)}</span>
+        <h3><a href="${href}">${E(p.title)} <span aria-hidden="true">↗</span></a></h3>
+        <p>${E(feature.summary)}</p>
+        <a class="selected-action" href="${href}#${encodeURIComponent(feature.target)}">${E(feature.action)} <span aria-hidden="true">→</span></a>
+      </div>
     </article>`;
   };
 
@@ -137,14 +139,25 @@
     const legacy = [['The vision', p.vision], ['The challenge', p.challenge], ['The solution', p.solution], ['The outcome', p.outcome]].filter(item => item[1]).map(item => `<section class="case-section"><span class="case-section-label">${item[0]}</span><h2>${item[0]}</h2><p>${E(item[1])}</p></section>`).join('');
     const gallery = L(p.gallery).map(med).join('');
     const lessons = L(p.lessons).map((lesson, index) => `<p><b>Lesson 0${index + 1}</b>${E(lesson)}</p>`).join('');
-    const blocks = (p.blocks || []).map(blockHtml).join('');
+    const actions = p.gameUrl ? `<div class="play-links"><a href="${E(publicLink(p.gameUrl))}">Get the Windows game ↗</a><a href="${E(publicLink(p.devlog))}">Technical devlog ↗</a></div>` : '';
+    const views = p.views ? `<div class="study-pair">
+      ${p.views.map(({src,alt,caption,mark=[]})=>`<figure>
+        <div class="study-frame"><img src="${E(U(src))}" alt="${E(alt)}" loading="lazy">
+          ${mark.length ? `<span aria-hidden="true" style="left:${Number(mark[0])}%;top:${Number(mark[1])}%">${E(mark[2])}</span>` : ''}
+        </div><figcaption>${E(caption)}</figcaption>
+      </figure>`).join('')}
+    </div>` : '';
+    const diagram = p.logic ? `<section class="logic-study" id="blueprints"><h2>How a flicker reaches the hallway</h2>
+      <p>Blueprint logic · simplified diagram</p><ol>${p.logic.map(step=>`<li>${E(step)}</li>`).join('')}</ol></section>` : '';
+    const blocks = (p.blocks || []).map((block,index) =>
+      (block.type==='carousel' ? views + diagram : '') + blockHtml(block,index)).join('');
     const designFields = [ ['Design pillars', p.designPillars], ['Core gameplay loop', p.gameplayLoop], ['Mechanics & systems', p.mechanics], ['Level design', p.levelDesign], ['Constraints & trade-offs', p.constraints], ['Iteration & testing', p.iterations], ['My contribution', p.contribution], ['Team & collaboration', p.team], ['Results & reflection', p.results] ].filter(([, value]) => String(value || '').trim()).map(([title, value]) => `<section class="sr-project-block sr-case-field"><h2>${E(title)}</h2><p>${E(value).replace(/\n/g,'<br>')}</p></section>`).join('');
-    return `<section class="case-study-hero sr-project-banner" style="min-height:${n(banner.height, 460, 180, 760)}px"><div class="case-study-hero-image"><img src="${E(U(bannerSrc))}" alt="${E(banner.alt || p.title)}" style="object-fit:${E(banner.fit || 'cover')};object-position:${E(banner.position || 'center')};transform:scale(${n(banner.scale, 100, 50, 180) / 100})"></div><div class="case-study-hero-copy"><span class="case-kicker">Case study</span><h1 style="${textStyle(p.titleStyle)}">${E(p.title)}</h1><p class="case-vision-line" style="${textStyle(p.taglineStyle)}">${E(p.tagline)}</p></div><dl class="case-facts">${facts}</dl></section>`
-      + (blocks || legacy)
+    return `<section class="case-study-hero sr-project-banner" style="min-height:${n(banner.height, 460, 180, 760)}px"><div class="case-study-hero-image"><img src="${E(U(bannerSrc))}" alt="${E(banner.alt || p.title)}" style="object-fit:${E(banner.fit || 'cover')};object-position:${E(banner.position || 'center')};transform:scale(${n(banner.scale, 100, 50, 180) / 100})"></div><div class="case-study-hero-copy"><span class="case-kicker">${E(p.status || "Case study")}</span><h1 style="${textStyle(p.titleStyle)}">${E(p.title)}</h1><p class="case-vision-line" style="${textStyle(p.taglineStyle)}">${E(p.tagline?.replace(p.status + " · ", ""))}</p></div><dl class="case-facts">${facts}</dl></section>`
+      + actions + (blocks || legacy)
       + designFields
       + (gallery ? `<section class="case-section"><div class="iteration-grid">${gallery}</div></section>` : '')
       + (lessons ? `<section class="case-section lessons-section"><div class="lesson-list">${lessons}</div></section>` : '')
-      + `<nav class="case-links" aria-label="Project navigation"><a href="${R}work/">← All projects</a>${next && next !== p ? `<a href="${link(next)}">Next · ${E(next.title)} →</a>` : ""}</nav>`;
+      + `<nav class="case-links" aria-label="Project navigation"><a href="${R}work/">← All projects</a>${next && next !== p ? `<a href="${link(next)}">Related · ${E(next.title)} →</a>` : ""}</nav>`;
   };
 
   async function apply(c) {
@@ -152,7 +165,15 @@
       document.head.append(st);
       sheets = sheets || await Promise.all([...document.querySelectorAll('link[rel=stylesheet]')]
         .filter(l => !/^(https?:)?\/\//.test(l.getAttribute('href')))
-        .map(async l => ({ l, t: await fetch(l.href).then(r => r.text()) })));
+        .map(async l => {
+          try {
+            const response = await fetch(l.href, {cache:'no-cache'});
+            if (response.ok) return {l, t:await response.text()};
+          } catch {
+            // Keep the browser-loaded stylesheet if the theme refresh fails.
+          }
+          return {l, t:'', keep:true};
+        }));
       let css = sheets.map(s => s.t).join('\n');
       for (const k in M) css = css.replace(new RegExp(M[k], 'gi'), (c.c || {})[k] || M[k]);
       css = css.replace(/'Clash Display'/g, `'${c.hf || 'Clash Display'}'`).replace(/'Sora'/g, `'${c.bf || 'Sora'}'`).replace(/'Caveat'/g, `'${c.hand || 'Caveat'}'`);
@@ -174,7 +195,7 @@
 @media(prefers-reduced-motion:reduce){.sr-project-block[data-reveal]{animation:none!important}.sr-carousel-track,.sr-carousel-slide{transition:none!important}}
 `
         + (ED ? 'body.sr-text :is(h1,h2,h3,h4,h5,h6,p,span,a,li,dd,dt,strong,b,button,figcaption,small,label):hover{outline:1px dashed #2e5e4e;cursor:text}[contenteditable]{outline:2px solid #c86a3a!important}.sr-note{cursor:move;outline:1px dashed #c86a3a99}' : '.sr-note{pointer-events:none}');
-      sheets.forEach(s => s.l.disabled = true);
+      sheets.forEach(s => { if (!s.keep) s.l.disabled = true; });
       const fams = [c.hf, c.bf, c.hand, ...(c.textFonts || [])].filter(f => f && !NG.includes(f));
       if (fams.length) document.head.append(fl);
       fl.href = fams.length ? 'https://fonts.googleapis.com/css2?' + fams.map(f => 'family=' + f.replace(/ /g, '+')).join('&') + '&display=swap' : '';
@@ -187,13 +208,20 @@
       if (jg) J.slice(0, 3).reverse().forEach(j => jg.insertAdjacentHTML('afterbegin', jEntry(j)));
       if (ja) J.slice().reverse().forEach(j => ja.insertAdjacentHTML('afterbegin', jEntry(j, 1)));
       const pg = document.querySelector('.project-grid');
-      if (pg) (document.body.classList.contains('projects-index') ? P : P.slice(0, 4)).forEach(p => pg.insertAdjacentHTML('beforeend', card(p)));
+      if (pg) {
+        const archive = document.body.classList.contains('projects-index');
+        const entries = archive ? P : c.featured || [];
+        for (const item of entries) {
+          const p = archive ? item : P.find(project => project.id === item.id);
+          if (p) pg.insertAdjacentHTML('beforeend',card(p,item));
+        }
+      }
       const timelineHost = document.querySelector('[data-development-timeline]');
       if (timelineHost) {
         timelineHost.classList.remove('timeline-layout-snake','timeline-layout-wavy','timeline-layout-vertical');
         timelineHost.classList.add('timeline-layout-' + (['snake','wavy','vertical'].includes(c.timelineLayout) ? c.timelineLayout : 'snake'));
         const items = Array.isArray(c.timeline) ? [...c.timeline] : [];
-        timelineHost.innerHTML = items.sort((a,b) => String(a.sortDate || a.date || '').localeCompare(String(b.sortDate || b.date || ''))).map((item, i) => `<article class="timeline-item" data-timeline-id="${E(item.id || `timeline-${i + 1}`)}" data-kind="${E(item.type || 'milestone')}"><span class="timeline-marker" aria-hidden="true"></span><div class="timeline-card"><div class="timeline-meta"><span>${E(item.date || '')}</span><span>${E(item.type || 'milestone')}</span></div><h3>${E(item.title || 'Milestone')}</h3><p>${E(item.description || '')}</p>${(item.tags || []).length ? `<div class="timeline-tags">${item.tags.map(tag=>`<span>${E(tag)}</span>`).join('')}</div>` : ''}${item.url ? `<p class="timeline-related"><a href="${E(publicLink(item.url))}" target="_blank" rel="noopener noreferrer">Related work ↗</a></p>` : ''}</div></article>`).join('') || '<p class="timeline-empty">Development milestones will appear here.</p>';
+        timelineHost.innerHTML = items.sort((a,b) => String(a.sortDate || a.date || '').localeCompare(String(b.sortDate || b.date || ''))).map((item, i) => `<article class="timeline-item" data-timeline-id="${E(item.id || `timeline-${i + 1}`)}" data-kind="${E(item.type || 'milestone')}"><span class="timeline-marker" aria-hidden="true"></span><div class="timeline-card"><div class="timeline-meta"><span>${E(item.date || '')}</span><span>${E(item.type || 'milestone')}</span></div><h3>${E(item.title || 'Milestone')}</h3><p>${E(item.description || '')}</p>${(item.tags || []).length ? `<div class="timeline-tags">${item.tags.map(tag=>`<span>${E(tag)}</span>`).join('')}</div>` : ''}${(item.projects || []).map(id => P.find(p=>p.id===id)).filter(Boolean).map(p=>`<a class="studio-link" href="${link(p)}">${E(p.title)} →</a>`).join('')}${item.url ? `<p class="timeline-related"><a href="${E(publicLink(item.url))}" target="_blank" rel="noopener noreferrer">Related work ↗</a></p>` : ''}</div></article>`).join('') || '<p class="timeline-empty">Development milestones will appear here.</p>';
       }
       const resumeLinks = document.querySelectorAll('[data-resume-download]');
       resumeLinks.forEach(a => {
@@ -205,7 +233,7 @@
       if (document.body.classList.contains('projects-index')) {
         const controls = document.querySelector('[data-project-filters]');
         if (controls) {
-          const groups = ['Game Design', 'Level Design', 'Tabletop', 'Prototypes', 'Industry Experience', 'Systems Design', 'Unity', 'Unreal Engine', 'Completed', 'In development'];
+          const groups = ['Game Design','Systems Design','Level Design','Tabletop'];
           controls.innerHTML = `<label class="project-search-label"><span>Search projects</span><input type="search" data-project-search placeholder="Search title, genre, engine, or skill…" autocomplete="off"></label><div class="category-options" role="group" aria-label="Filter projects by category"><button class="category-btn active" type="button" data-project-category="all" aria-pressed="true">All projects</button>${groups.map(group=>`<button class="category-btn" type="button" data-project-category="${E(group.toLowerCase())}" aria-pressed="false">${E(group)}</button>`).join('')}</div><div class="project-filter-status"><p class="project-result-count" data-project-count aria-live="polite"></p><button class="project-clear-filters" type="button" data-project-clear hidden>Clear filters</button></div><p class="project-empty-state" data-project-empty hidden>No projects match these filters. Try another category or search term.</p>`;
           let activeCategory = 'all';
           const filter = () => { const q = controls.querySelector('[data-project-search]')?.value.toLowerCase().trim() || ''; let count=0; document.querySelectorAll('.project-grid .project-card').forEach(el=>{const cats=(el.dataset.category||'').toLowerCase().split('|'); const search=(el.dataset.search||el.textContent).toLowerCase(); const visible=(activeCategory==='all'||cats.includes(activeCategory))&&(!q||search.includes(q)); el.hidden=!visible; if(visible)count++;}); const counter=controls.querySelector('[data-project-count]'); if(counter)counter.textContent=`${count} of ${P.length} projects`; const empty=controls.querySelector('[data-project-empty]'); if(empty)empty.hidden=count!==0; const clear=controls.querySelector('[data-project-clear]'); if(clear)clear.hidden=activeCategory==='all'&&!q; };
@@ -225,7 +253,7 @@
           description.content = p.tagline;
           document.head.append(description);
         }
-        app.innerHTML = p ? page(p, P[(P.indexOf(p)+1) % P.length]) : '<p>Project not found.</p>';
+        app.innerHTML = p ? page(p, P.find(other => other.id === p.related) || P[(P.indexOf(p)+1) % P.length]) : '<p>Project not found.</p>';
       }
       document.querySelectorAll('img').forEach((img, index) => { if (!img.closest('.hero, .intro-work, .case-study-hero, .header')) img.loading = 'lazy'; img.decoding = 'async'; if (!img.hasAttribute('alt')) img.alt = ''; });
       window.__srCarouselTimers?.forEach(timerId => clearInterval(timerId));
@@ -245,14 +273,31 @@
         let index = 0, startX = 0, timer = null, playing = carousel.dataset.autoScroll === 'true' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
         const animation = carousel.dataset.animation || 'slide';
         const interval = n(carousel.dataset.interval, 5, 2, 30) * 1000;
+        const status = document.createElement('span');
+        status.className = 'gallery-status';
+        status.setAttribute('role','status');
+        carousel.append(status);
         const show = nextIndex => {
           index = (nextIndex + slides.length) % slides.length;
           if (animation === 'slide') track.style.transform = `translateX(-${index * 100}%)`;
           slides.forEach((slide, i) => { slide.classList.toggle('is-active', i === index); slide.setAttribute('aria-hidden', i === index ? 'false' : 'true'); });
+          if (!playing) {
+            const slide = slides[index];
+            const description = slide.querySelector('figcaption')?.textContent || slide.querySelector('img')?.alt || '';
+            status.textContent = `Image ${index+1} of ${slides.length}. ${description}`;
+          }
           dots.forEach((dot, i) => dot.setAttribute('aria-current', i === index ? 'true' : 'false'));
         };
         const stop = () => { playing = false; if (timer) clearInterval(timer); timer = null; if (toggle) { toggle.textContent = 'Auto-scroll'; toggle.setAttribute('aria-pressed', 'false'); } };
         const start = () => { if (slides.length < 2) return stop(); playing = true; if (timer) clearInterval(timer); timer = setInterval(() => show(index + 1), interval); window.__srCarouselTimers.push(timer); if (toggle) { toggle.textContent = 'Pause auto-scroll'; toggle.setAttribute('aria-pressed', 'true'); } };
+        carousel.addEventListener('keydown', event => {
+          if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+          event.preventDefault();
+          stop();
+          show(index + (event.key === 'ArrowLeft' ? -1 : 1));
+          if (event.target.hasAttribute('data-carousel-dot')) dots[index]?.focus();
+        });
         if (prev) prev.onclick = () => { show(index - 1); if (playing) start(); };
         if (next) next.onclick = () => { show(index + 1); if (playing) start(); };
         dots.forEach(dot => dot.onclick = () => { show(+dot.dataset.carouselDot); if (playing) start(); });

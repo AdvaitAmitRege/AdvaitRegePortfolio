@@ -6,10 +6,12 @@
   const mobile = matchMedia('(max-width: 768px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const setOpen = open => {
+    menu.inert = mobile.matches && !open;
     menu.classList.toggle('active', open);
     button.classList.toggle('active', open);
     button.setAttribute('aria-expanded', String(open));
   };
+  setOpen(false);
   button.addEventListener('click', event => {
     const opening = !menu.classList.contains('active');
     setOpen(opening);
@@ -36,7 +38,7 @@
     pending = false;
     header.classList.toggle('scrolled', scrollY > 20);
     topLink.hidden = scrollY < innerHeight;
-    const active = targets.findLastIndex(el => el && el.getBoundingClientRect().top <= 130);
+    const active = scrollY + innerHeight >= document.documentElement.scrollHeight-3 && targets.length ? targets.length-1 : targets.findLastIndex(el => el && el.getBoundingClientRect().top <= 130);
     if (active === current) return;
     current = active;
     anchors.forEach((a,i) => {
@@ -65,6 +67,11 @@
     running.clear();
   }
   reduced.addEventListener('change', settle);
+  document.addEventListener('focusin', event => {
+    for (const animation of running) {
+      if (animation.effect.target.contains(event.target)) animation.finish();
+    }
+  });
   document.addEventListener('visibilitychange', () => { if (document.hidden) settle(); });
   window.addEventListener('beforeprint', settle);
 
@@ -79,20 +86,20 @@
       const group = el.parentElement;
       const order = groups.get(group) || 0;
       groups.set(group, order+1);
-      const delay = Math.min(order, 3)*65;
+      const delay = Math.min(order, 3)*50;
       const heading = el.matches('.section-title,.sr-block-heading,.folio-contact h2');
       if (heading) el.classList.add('ink-in');
       const style = el.dataset.reveal;
       const start = style === 'zoom' ? 'scale(.97)' : style === 'slide-left' ? 'translateX(-14px)' :
-        heading ? 'translateY(9px)' : 'translateY(17px)';
-      play(el, [{opacity:.28, transform:start}, {opacity:1, transform:'none'}], 520, delay);
+        heading ? 'translateY(9px)' : 'translateY(12px)';
+      play(el, [{opacity:.54, transform:start}, {opacity:1, transform:'none'}], 425, delay);
     }
   }, {rootMargin:'0px 0px -4% 0px'});
   function observe() {
     document.querySelectorAll([
       '.section-title','.project-card','.journal-entry','.journal-archive-entry',
       '.timeline-item','.folio-strip','.folio-about','.folio-contact h2','.folio-contact .folio-links',
-      '.sr-project-block[data-reveal]','.case-links','.implementation','.trial'
+      '.study-pair','.logic-study','.sr-project-block[data-reveal]','.case-links','.implementation','.trial'
     ].join(',')).forEach(el => { if (!played.has(el)) watch.observe(el); });
   }
   document.addEventListener('portfolio-ready', () => queueMicrotask(observe));

@@ -80,3 +80,6 @@ header .headshot{flex:none;object-fit:cover}
   article:nth-of-type(3){animation-delay:140ms}
   .primary{transition:background-color .2s}
 }
+
+@media screen{nav{flex-wrap:wrap}}
+@media screen and (max-width:560px){nav .primary{width:100%}}

@@ -26,16 +26,74 @@
     ];
     const img = $('img',feature);
     const buttons = [...feature.querySelectorAll('button')];
+    let sequence = 0;
     buttons.forEach((btn,i) => {
-      btn.onclick = () => {
+      btn.onclick = async () => {
+        const ticket = ++sequence;
+        if (btn.getAttribute('aria-pressed') === 'true') return;
+        const [file,alt,title] = shots[i];
+        const next = new Image();
+        next.src = '/assets/images/BeyondGuilt/'+file+'.webp';
+        try {
+          await next.decode();
+        } catch {
+          if (ticket === sequence) $('.shot-label',feature).textContent = 'Screenshot unavailable.';
+          return;
+        }
+        if (ticket !== sequence) return;
         buttons.forEach(b => b.setAttribute('aria-pressed', String(b===btn)));
-        img.src = 'assets/images/BeyondGuilt/'+shots[i][0]+'.webp';
-        img.alt = shots[i][1];
-        $('.shot-label',feature).textContent = shots[i][2]+'. '+shots[i][1];
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-          img.animate([{opacity:.55},{opacity:1}],{duration:240});
+        img.src = next.src;
+        img.alt = alt;
+        $('.shot-label',feature).textContent = title+'. '+alt;
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          img.getAnimations().forEach(a => a.cancel());
+          img.animate([{opacity:.6, transform:'scale(1.018)'},{opacity:1,transform:'scale(1)'}],{duration:320,easing:'ease-out'});
+        }
       };
     });
+  }
+
+  // Both views use the same fictional case. Only the comparison varies the tolerance.
+  function assess(remorse, motive, tolerance = 1) {
+    const matches = [Math.abs(remorse - 4) <= tolerance, Math.abs(motive - 3) <= tolerance];
+    return {remorse:matches[0], motive:matches[1], score:Number(matches[0]) + Number(matches[1])};
+  }
+
+  function scoringStudy() {
+    const el = document.createElement('section');
+    el.className = 'implementation scoring-study';
+    el.id = 'scoring';
+    el.innerHTML = `<div class="trial-head">Rule comparison · Fictional browser case</div>
+      <h2>How much room for interpretation?</h2>
+      <p>The ferryman’s reference ratings are 4 for remorse and 3 for protective motivation. Try the prototype’s one-step tolerance or compare two alternatives. This leaves your judgment unchanged.</p>
+      <label>Allowed difference per rating
+        <select><option value="0">Exact match only</option><option value="1" selected>Within 1 · prototype rule</option><option value="2">Within 2 · hypothetical</option></select>
+      </label>
+      <p class="counts" role="status"></p>
+      <table><caption>All 25 rating pairs · M = protective motivation</caption>
+        <thead><tr><th scope="col">Remorse</th>${[0,1,2,3,4].map(m=>`<th scope="col">M${m}</th>`).join('')}</tr></thead>
+        <tbody></tbody>
+      </table>
+      <p>Cells show the change in standing from a starting score of 2. These are calculated possibilities. How often people choose each pair would require playtesting.</p>`;
+    const select = $('select',el);
+    const update = () => {
+      const counts = [0,0,0];
+      const rows = [];
+      for (let r = 4; r >= 0; r--) {
+        const cells = [];
+        for (let m = 0; m <= 4; m++) {
+          const {score} = assess(r,m,Number(select.value));
+          counts[score]++;
+          cells.push(`<td class="score-${score}">${['−1','0','+1'][score]}</td>`);
+        }
+        rows.push(`<tr><th scope="row">${r}</th>${cells.join('')}</tr>`);
+      }
+      $('tbody',el).innerHTML = rows.join('');
+      $('.counts',el).textContent = `${counts[2]} accurate · ${counts[1]} partial · ${counts[0]} misread`;
+    };
+    select.addEventListener('change',update);
+    update();
+    return el;
   }
 
   function trial() {
@@ -43,7 +101,7 @@
     el.className = 'trial';
     el.id = 'demo';
     el.innerHTML = `
-      <div class="trial-head"><span>Interactive example · Fictional case</span><span>Standing 2 / 3</span></div>
+      <div class="trial-head"><span>Fictional browser case</span><span>Starting standing 2 / 3</span></div>
       <h2>The last crossing</h2>
       <p>A ferryman took the last boat out during a flood. He left three villagers behind. Did he have a choice?</p>
       <div class="record">
@@ -68,16 +126,16 @@
       <div class="ruling" tabindex="-1" hidden>
         <h3></h3><p class="consequence"></p><p class="explanation"></p>
         <p>The reference scores are 4 for remorse and 3 for protective motivation. The letter shows lasting regret. The overloaded boat and rescue attempts suggest a protective motive. Each assessment can be one point off.</p>
-        <button type="button">Try another judgment</button>
+        <button class="compare" type="button">Compare another sentence</button>
+        <div class="alternatives" hidden tabindex="-1"></div>
+        <button class="retry" type="button">Try another judgment</button>
       </div>
-      <small>This browser example uses the prototype’s assessment rules. The story and sentencing outcomes were written for the portfolio.</small>`;
+      <small>This fictional example illustrates the assessment rule in Unity v0.1.0. The five-case day is part of the design plan.</small>`;
     const form = $('form',el), result = $('.ruling',el);
     form.onsubmit = e => {
       e.preventDefault();
       const answers = new FormData(form);
-      const remorse = Math.abs(Number(answers.get('remorse'))-4)<=1;
-      const motive = Math.abs(Number(answers.get('motive'))-3)<=1;
-      const score = Number(remorse)+Number(motive);
+      const {remorse,motive,score} = assess(Number(answers.get('remorse')), Number(answers.get('motive')));
       const responses = {
         release:'You release the ferryman. He returns to the river without a formal obligation.',
         service:'You assign restitution. The ferryman will ferry rescue crews for a year.',
@@ -86,11 +144,33 @@
       $('h3',result).textContent = ['Misread','Partial','Accurate'][score]+' · Standing 2 → '+(1+score)+' / 3';
       $('.consequence',result).textContent = responses[answers.get('sentence')];
       $('.explanation',result).textContent = 'Remorse '+(remorse?'matched':'missed')+'. Motivation '+(motive?'matched':'missed')+'. '+['Friction rises to tier one.','Friction stays at zero.','Friction stays at its minimum.'][score]+' Your sentence changes the story without changing that score.';
+      const compare = $('.compare',result), alternatives = $('.alternatives',result);
+      const chosen = answers.get('sentence');
+      const labels = {release:'Release', service:'Restitution', exile:'Exile'};
+      compare.hidden = false;
+      alternatives.hidden = true;
+      compare.onclick = () => {
+        const render = other => {
+          const summary = key => `<div><strong>${labels[key]} · Standing 2/3 → ${1+score}/3</strong><p>${responses[key]}</p></div>`;
+          alternatives.innerHTML = `<p>Fixed ratings · Remorse ${Number(answers.get('remorse'))}/4 · Protective motivation ${Number(answers.get('motive'))}/4</p>
+            <div class="outcome-pair">${summary(chosen)}${summary(other)}</div>`;
+          const remaining = Object.keys(labels).find(k=>k!==chosen && k!==other);
+          const swap = document.createElement('button');
+          swap.type = 'button';
+          swap.textContent = 'Compare with '+labels[remaining];
+          swap.onclick = () => render(remaining);
+          alternatives.append(swap);
+          alternatives.hidden = false;
+          compare.hidden = true;
+          alternatives.focus();
+        };
+        render(chosen === 'release' ? 'exile' : 'release');
+      };
       form.hidden = true;
       result.hidden = false;
       result.focus();
     };
-    $('button',result).onclick = () => {
+    $('.retry',result).onclick = () => {
       result.hidden = true;
       form.hidden = false;
       $('select',form).focus();
@@ -160,13 +240,24 @@
         <details><summary>03 · Save consequences</summary><p>The save state holds standing and friction. An accurate reading adds one standing point, capped at three, and lowers friction by one tier. A misread removes one point. At zero standing, friction reaches tier two.</p></details>
         <details><summary>04 · Recover between days</summary><p>At the next day boundary, friction falls one tier and standing recovers to at least two. A player can learn from a mistake without restarting the run.</p></details>`;
       $('.sr-block-stat-grid',main).after(tech);
-      links.push(['implementation','Technical design']);
+      tech.after(scoringStudy());
+      links.push(['implementation','Technical design'],['scoring','Compare rules']);
     }
+    if ($('#blueprints',main)) links.push(['blueprints','Blueprint logic']);
     if (project==='Abandoned Temple') {
       routeStudy();
+      const block = i => $(`[data-block-index="${i}"]`,main);
+      if (block(5) && block(8)) {
+        const pair = document.createElement('div');
+        pair.className = 'study-pair temple-pair';
+        block(5).before(pair);
+        pair.append(block(5),block(8));
+        block(6)?.remove();
+        block(7)?.remove();
+      }
       links.push(['map','Explore map']);
     }
-    for (const [selector,id,title] of [['.sr-block-carousel','gallery','Screenshots'],['video','walkthrough','Walkthrough'],['.sr-content-button','document','Design document'],['.case-links','more','Next project']]) {
+    for (const [selector,id,title] of [['.sr-block-carousel','gallery','Screenshots'],['video','walkthrough','Walkthrough'],['.sr-content-button','document','Design document'],['.case-links','more','Related work']]) {
       const element = $(selector,main);
       if (element) { element.id = id; links.push([id,title]); }
     }

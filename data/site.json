@@ -14,27 +14,27 @@
   "journal": [
     {
       "label": "Design Note 03",
-      "date": "Level Design",
-      "title": "A vista gives the player a reason to move",
-      "excerpt": "Abandoned Temple was a short exercise in making the destination and route readable.",
-      "tag": "Level Design",
-      "more": "The Abandoned Temple task required a clear vista and a golden path using supplied elements. The time limit made it useful to focus on the relationship between the focal point, the route, and what the player can understand from the space."
+      "date": "Systems design",
+      "title": "When the same scare comes back",
+      "excerpt": "In The Wrong Floor, a small set of anomalies made a purely random choice feel predictable.",
+      "tag": "Systems design",
+      "more": "If the same light flickers twice in quick succession, the player has a reason to watch that lamp and ignore the rest of the corridor. I started tracking recent choices to reduce repeats. That let me vary the sequence while keeping the same hallway and the same set of effects."
     },
     {
       "label": "Design Note 02",
-      "date": "Field Notes",
-      "title": "A deadline is a scope tool",
-      "excerpt": "The Wrong Floor taught me to protect the central idea under time pressure.",
-      "tag": "Production",
-      "more": "Approaching The Wrong Floor as a game-jam project helped turn a university assignment into a bounded production challenge. Under 72 hours, prioritization is part of the design: every additional feature takes time away from completing and polishing the experience."
+      "date": "Game design",
+      "title": "What should a sentence change?",
+      "excerpt": "In Beyond Guilt, I wanted to reward careful reading while leaving the moral choice to the player.",
+      "tag": "Game design",
+      "more": "The ferryman’s reference ratings are four and three. Requiring exact answers accepts just one of the 25 possible pairs. Allowing one step in either direction accepts six. Both release and exile can earn the same standing. The open question is whether players can explain why after their first ruling."
     },
     {
       "label": "Design Note 01",
-      "date": "Field Notes",
-      "title": "Learn by building, not only by watching",
-      "excerpt": "A project turns vague learning into specific questions.",
-      "tag": "Learning Process",
-      "more": "When I started learning Unreal Engine 5, I watched one or two introductory tutorials to understand the editor, then began a solo project. Building exposed the exact problems I needed to solve next. The lesson is not to avoid tutorials; it is to use them with a concrete purpose and apply what I learn immediately."
+      "date": "Level design",
+      "title": "Seeing the destination before reaching it",
+      "excerpt": "In Abandoned Temple, the landmark is visible across the ruins long before the player can reach it.",
+      "tag": "Level design",
+      "more": "On the map, the sightline cuts across the middle. The playable route bends around the edge. I used that separation to give the player a destination while still asking them to work out how to get there. Compare the two layers, then watch for the landmark as the camera turns."
     }
   ],
   "projects": [
@@ -77,17 +77,15 @@
       "challenge": "Connect investigation and judgment with longer-term Hell management and changes in how future souls behave.",
       "solution": "The GDD defines a cycle of reviewing Hell, investigating a case, questioning a soul, delivering a verdict, assigning punishment, and reviewing the day’s consequences. Planned systems include facility state, judge reputation, and soul adaptation.",
       "outcome": "Ongoing Unity 6 (URP) project. The design document describes intended systems and plans; it does not by itself verify which systems are already implemented.",
-      "lessons": [
-        "The core loop connects individual moral decisions to longer-term simulation consequences."
-      ],
-      "contribution": "I’m designing and implementing Beyond Guilt as a solo university project in Unity 6 with URP.",
+      "lessons": [],
+      "contribution": "I’m building the Unity prototype independently. The in-browser ferryman story demonstrates the scoring rule with a fictional case. The early design document outlines a larger game, including the five-case day.",
       "results": "",
       "blocks": [
         {
           "type": "heading",
           "spacing": 24,
           "reveal": "fade",
-          "text": "Beyond Guilt in development · v0.1.0"
+          "text": "What should the court reward?"
         },
         {
           "type": "paragraph",
@@ -149,7 +147,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The Unity prototype tracks discoveries for each case. When you judge a soul, it compares your assessments of remorse and motivation with the case data. Each rating runs from 0 to 4. Being one step away still counts, leaving room for interpretation.",
+          "text": "The Unity prototype records discoveries by ID. At judgment, it scales the case’s remorse and motivation values from 0–1 to 0–4 and rounds them to whole numbers. A rating within one step counts as a match.",
           "spacing": 24,
           "reveal": "fade"
         },
@@ -218,11 +216,12 @@
           "type": "button",
           "spacing": 24,
           "reveal": "fade",
-          "text": "View the game design document",
+          "text": "Read the early design plan",
           "url": "assets/docs/BeyondGuilt-GDD.pdf",
           "variant": "outline"
         }
-      ]
+      ],
+      "related": "the-wrong-floor"
     },
     {
       "id": "railway-simulator",
@@ -258,7 +257,7 @@
         },
         {
           "type": "paragraph",
-          "text": "A train follows a fixed path, so the view along that path carries much of the pacing. Compare the parallel lines and distant mountains in the open yard with the station roof, where repeated columns and a bright exit draw the eye forward. The overhead view shows how the route folds through the terrain.",
+          "text": "I designed two railway levels at Xorbix Studios, working on layout and navigation. Each had a target duration of 30–40 minutes. On a fixed route, visibility changes how far ahead the driver can plan. These independent views illustrate three different sightlines.",
           "spacing": 24,
           "reveal": "fade"
         },
@@ -296,6 +295,14 @@
           "showDots": true,
           "showCaptions": true,
           "autoScroll": false
+        },
+        {
+          "type": "heading",
+          "text": "What I would check from the cab"
+        },
+        {
+          "type": "paragraph",
+          "text": "I would time the gap between first seeing a landmark and reaching it at different speeds. A still frame shows what is visible. A run at driving speed would show how much time the player has to react."
         }
       ],
       "sourcePage": "legacy-project-pages/Railway-Simulator.html",
@@ -322,12 +329,33 @@
         "Unreal Engine 5"
       ],
       "thumbnail": "assets/images/cards/railway-simulator.webp",
-      "thumbnailFor": "assets/images/TrainSim/TS_1.webp"
+      "thumbnailFor": "assets/images/TrainSim/TS_1.webp",
+      "views": [
+        {
+          "src": "assets/images/TrainSim/TS_4.jpg",
+          "alt": "A curve cuts through a snow-covered forest",
+          "caption": "Bend · Trees hide the track beyond the curve, shortening the view ahead.",
+          "mark": []
+        },
+        {
+          "src": "assets/images/TrainSim/TS_6.jpg",
+          "alt": "The station roof frames a bright exit",
+          "caption": "Station · The roof and columns frame the bright exit.",
+          "mark": []
+        },
+        {
+          "src": "assets/images/TrainSim/TS_1.webp",
+          "alt": "Open yard with parallel tracks and a mountain backdrop",
+          "caption": "Open yard · Parallel tracks carry the eye across the valley.",
+          "mark": []
+        }
+      ],
+      "related": "fps-shooter"
     },
     {
       "id": "fps-shooter",
       "title": "FPS Shooter",
-      "tagline": "I contributed to at least six story levels for a first-person shooter during a Unity internship.",
+      "tagline": "I contributed to layouts and navigation across 6+ Unity FPS story levels at Xorbix Studios.",
       "cover": "assets/images/FPS/FPS_1.webp",
       "banner": {
         "src": "assets/images/FPS/FPS_1.webp",
@@ -358,7 +386,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The elevated view opens a long sightline across the compound. From ground level, the walls and trees restrict that view until the player reaches the opening. Compare the wide shots in daylight and darkness. The towers stand out against the sky during the day, while at night the lit ground breaks the space into smaller areas.",
+          "text": "Two views of the compound illustrate different navigation questions. From the roof, where am I relative to the tower? From the ground, which opening can I reach? The markers identify visible cues in each screenshot.",
           "spacing": 24,
           "reveal": "fade"
         },
@@ -401,6 +429,14 @@
           "showDots": true,
           "showCaptions": true,
           "autoScroll": false
+        },
+        {
+          "type": "heading",
+          "text": "A navigation test I would run"
+        },
+        {
+          "type": "paragraph",
+          "text": "Show the elevated view first. At ground level, ask a player to point toward the tower before moving. Then watch which opening they choose. These two observations would help distinguish remembering a destination from finding a route to it."
         }
       ],
       "sourcePage": "legacy-project-pages/FPS-Shooter.html",
@@ -427,12 +463,35 @@
         "FPS"
       ],
       "thumbnail": "assets/images/cards/fps-shooter.webp",
-      "thumbnailFor": "assets/images/FPS/FPS_1.webp"
+      "thumbnailFor": "assets/images/FPS/FPS_1.webp",
+      "views": [
+        {
+          "src": "assets/images/FPS/FPS_1.webp",
+          "alt": "Elevated view across rooftops and towers",
+          "caption": "A · The tower rises above the roofs, giving the player a landmark across the compound.",
+          "mark": [
+            66,
+            27,
+            "A"
+          ]
+        },
+        {
+          "src": "assets/images/FPS/FPS_5.jpg",
+          "alt": "A narrow approach framed by foliage and walls",
+          "caption": "B · Foliage blocks the left side. The gap ahead draws attention to the bridge.",
+          "mark": [
+            19,
+            43,
+            "B"
+          ]
+        }
+      ],
+      "related": "abandoned-temple"
     },
     {
       "id": "the-wrong-floor",
       "title": "The Wrong Floor",
-      "tagline": "I built and finished this solo anomaly horror game in Unreal Engine 5 in under 72 hours.",
+      "tagline": "The elevator never moves. I built and published this solo UE5 horror game in under 72 hours.",
       "cover": "assets/images/TheWrongFloor/TWF_1.webp",
       "banner": {
         "src": "assets/images/TheWrongFloor/TWF_1.webp",
@@ -446,7 +505,7 @@
       "role": "Solo Developer / Game Designer",
       "engine": "Unreal Engine 5",
       "duration": "Under 72 hours",
-      "platform": "PC",
+      "platform": "Windows",
       "cat": "entire",
       "vision": "",
       "challenge": "Deliver a coherent playable horror experience within a very short time limit, without allowing scope to overwhelm the core idea.",
@@ -457,15 +516,19 @@
       "blocks": [
         {
           "type": "heading",
-          "text": "What makes a change stand out?",
+          "text": "The elevator never moves",
           "spacing": 24,
           "reveal": "fade"
         },
         {
           "type": "paragraph",
-          "text": "I treated the university brief as a game jam. In an anomaly game the player needs a baseline for comparison. The carpet, doors and repeated lights establish a pattern down the hallway. A misplaced object or a dark mark can then pull attention off that central path. The development view shows the same space with diagnostic information visible.",
+          "text": "I reused one environment for the whole building. Each time the doors open, the player reads the pattern of lights, carpet and doors, then decides whether to ride up or down.",
           "spacing": 24,
           "reveal": "fade"
+        },
+        {
+          "type": "paragraph",
+          "text": "A small pool of random anomalies brought the same scare back too soon. I started tracking recent selections to reduce repeats. The design challenge was to keep the hallway familiar enough to learn while varying the details worth checking."
         },
         {
           "type": "carousel",
@@ -501,16 +564,24 @@
           "showDots": true,
           "showCaptions": true,
           "autoScroll": false
+        },
+        {
+          "type": "heading",
+          "text": "What would show whether it worked?"
+        },
+        {
+          "type": "paragraph",
+          "text": "I would compare the number of floors between repeats with recent-selection tracking on and off. Then I’d ask players which changes they noticed. Spacing out repeated effects and making a clue readable are two different problems."
         }
       ],
       "sourcePage": "legacy-project-pages/the-wrong-floor.html",
       "tags": [
         "Horror",
-        "Game Jam",
+        "Blueprint",
         "Rapid Prototyping",
         "Unreal Engine 5"
       ],
-      "status": "Completed project",
+      "status": "Published on itch.io",
       "year": "Completed",
       "designPillars": "",
       "gameplayLoop": "",
@@ -518,20 +589,31 @@
       "levelDesign": "",
       "constraints": "",
       "iterations": "",
-      "contribution": "I designed the anomaly system around observation and pattern recognition, then prototyped and completed the game independently in 2026.",
       "team": "",
       "results": "",
       "categories": [
         "Game Design",
         "Level Design",
         "Unreal Engine 5",
-        "Rapid Prototyping"
-      ]
+        "Rapid Prototyping",
+        "Systems Design",
+        "Blueprint"
+      ],
+      "gameUrl": "https://jusnexin.itch.io/the-wrong-floor",
+      "devlog": "https://jusnexin.itch.io/the-wrong-floor/devlog/1519481/how-i-built-the-entire-logic-system-for-my-elevator-horror-game-in-under-72-hours",
+      "contribution": "",
+      "logic": [
+        "Check whether this floor should have an anomaly.",
+        "Pick an anomaly with recent choices in mind. Reset the previous effect.",
+        "Use the parent Blueprint for the common logic.",
+        "Run the child Blueprint’s effect, such as a flickering light."
+      ],
+      "related": "four-player-circular-chess"
     },
     {
       "id": "lab-1995",
       "title": "Lab-1995",
-      "tagline": "I’m building a psychological horror game in Unreal Engine 5, using sound, interaction and environmental clues to tell the story.",
+      "tagline": "Personal project · A psychological horror game in UE5 told through sound, interaction and environmental clues.",
       "cover": "assets/images/Lab1995/Lab1995_0.webp",
       "banner": {
         "src": "assets/images/Lab1995/Lab1995_0.webp",
@@ -544,13 +626,13 @@
       "genre": "Psychological Horror",
       "role": "Solo Game Designer / Developer",
       "engine": "Unreal Engine 5",
-      "duration": "Ongoing solo project",
+      "duration": "Solo development",
       "platform": "PC",
       "cat": "entire",
       "vision": "",
       "challenge": "Build an original game independently while learning the engine and making practical design and implementation decisions along the way.",
       "solution": "Use the project itself as a learning framework: develop the game, identify gaps in knowledge, and apply new skills directly to the work.",
-      "outcome": "An ongoing Unreal Engine 5 project. The work and its systems continue to evolve.",
+      "outcome": "A personal UE5 project exploring environmental storytelling through sound and visual clues.",
       "lessons": [],
       "gallery": "",
       "blocks": [
@@ -602,10 +684,10 @@
         "Psychological Horror",
         "Unreal Engine 5",
         "Solo Development",
-        "In Development"
+        "Personal project"
       ],
-      "status": "In development",
-      "year": "Ongoing",
+      "status": "Personal project",
+      "year": "",
       "designPillars": "",
       "gameplayLoop": "",
       "mechanics": "",
@@ -622,7 +704,22 @@
         "Solo Development"
       ],
       "thumbnail": "assets/images/cards/lab-1995.webp",
-      "thumbnailFor": "assets/images/Lab1995/Lab1995_0.webp"
+      "thumbnailFor": "assets/images/Lab1995/Lab1995_0.webp",
+      "views": [
+        {
+          "src": "assets/images/Lab1995/L_1.jpg",
+          "alt": "A flashlight illuminates writing on the wall",
+          "caption": "In motion · Read a warning in the beam of the flashlight.",
+          "mark": []
+        },
+        {
+          "src": "assets/images/Lab1995/L_2.webp",
+          "alt": "A document opened for close inspection",
+          "caption": "At rest · Open the document and pause to read the details.",
+          "mark": []
+        }
+      ],
+      "related": "abandoned-temple"
     },
     {
       "id": "abandoned-temple",
@@ -656,30 +753,26 @@
       ],
       "status": "Completed exercise",
       "year": "Academic exercise",
-      "team": "Individual level-prototyping task assigned by professor.",
-      "contribution": "Created a level from a given set of elements, with a clear vista and a golden path, within the two-hour time limit.",
-      "results": "I completed the playable prototype in under two hours.",
+      "team": "",
+      "contribution": "",
+      "results": "",
       "vision": "Create a readable temple level using the supplied elements, with a clear vista and a golden path.",
       "challenge": "The brief was to assemble a level from the provided elements and make the intended route and visual destination legible.",
       "solution": "Used the given environment pieces to shape a central space, a route through it, and a visible focal point. The top-down image includes route annotations that make the intended path easier to discuss.",
       "outcome": "A level prototype completed in under two hours, documented with a top-down layout and a short gameplay video.",
-      "lessons": [
-        "A clear vista can orient the player before they reach the destination.",
-        "A golden path should guide without making the space feel like a featureless corridor.",
-        "Time-boxed prototyping makes layout priorities and trade-offs visible."
-      ],
+      "lessons": [],
       "blocks": [
         {
           "type": "heading",
           "spacing": 24,
           "reveal": "fade",
-          "text": "A level prototype built in under two hours."
+          "text": "Guiding the player around the ruins"
         },
         {
           "type": "paragraph",
           "spacing": 24,
           "reveal": "fade",
-          "text": "Abandoned Temple was a speed level-prototyping task assigned by my professor. The brief was to create a level from a supplied set of elements, with a clear vista and a golden path. I completed the prototype in under two hours."
+          "text": "I had two hours and a supplied kit of level pieces. I used the ruins to separate the line of sight from the walking route. The destination stays in view across the centre, while the path bends around the outside."
         },
         {
           "type": "stat-grid",
@@ -707,13 +800,13 @@
           "type": "heading",
           "spacing": 24,
           "reveal": "fade",
-          "text": "Top-down route and composition"
+          "text": "A visible goal and a longer walk"
         },
         {
           "type": "paragraph",
           "spacing": 24,
           "reveal": "fade",
-          "text": "The top-down view documents the overall layout and intended player route. The annotated lines and crosses are part of the planning image, helping explain the path through the central area and the points where movement or sightlines were being considered."
+          "text": "Select Sightlines to see the direct view, then Route to trace the detour around the ruins. Compare both with the 35-second walkthrough."
         },
         {
           "type": "image",
@@ -743,28 +836,17 @@
           "caption": "Gameplay walkthrough"
         },
         {
-          "type": "design-note",
-          "spacing": 24,
-          "reveal": "fade",
-          "title": "The brief drove the layout",
-          "text": "The goal was not to build a large finished environment. It was to use the supplied elements to establish a clear vista and a readable golden path under a strict time limit.",
-          "takeaway": "Completed in under two hours."
-        },
-        {
           "type": "heading",
-          "spacing": 24,
-          "reveal": "fade",
-          "text": "What this exercise demonstrates"
+          "text": "Where would a new player turn?"
         },
         {
           "type": "paragraph",
-          "spacing": 24,
-          "reveal": "fade",
-          "text": "This prototype is a compact example of level-design thinking under constraints: identify the focal point, arrange the route, and communicate the intended flow before investing in a larger production pass."
+          "text": "I would ask players to point out their goal before moving, then watch their first turn. Someone who sees the landmark and walks straight into an obstacle has found the destination but missed the route."
         }
       ],
       "thumbnail": "assets/images/cards/abandoned-temple.webp",
-      "thumbnailFor": "assets/images/AbandonedTemple/abandoned-temple-topdown.jpg"
+      "thumbnailFor": "assets/images/AbandonedTemple/abandoned-temple-topdown.jpg",
+      "related": "railway-simulator"
     },
     {
       "id": "four-player-circular-chess",
@@ -789,17 +871,14 @@
       "challenge": "Create a board that is easy to read at a glance while giving four players distinct starting zones and enough space to understand movement and threats.",
       "solution": "Designed a circular, color-coded board layout, documented the rules visually, and built a physical prototype with handmade pieces to make the concept tangible.",
       "outcome": "A photographed physical prototype with a digital board layout, rule reference, and four color-coded sets of pieces. Further balancing and rule validation can be documented as the design develops.",
-      "lessons": [
-        "Board readability matters: player zones, piece identity, and movement paths need to remain clear from different seating positions.",
-        "A physical prototype helps reveal practical issues of scale, contrast, piece handling, and table space earlier than a digital mock-up alone."
-      ],
+      "lessons": [],
       "gallery": "",
       "blocks": [
         {
           "type": "heading",
           "spacing": 24,
           "reveal": "fade",
-          "text": "A familiar strategy game, rearranged around a shared centre."
+          "text": "Four seats, one circular board"
         },
         {
           "type": "paragraph",
@@ -858,7 +937,7 @@
           "spacing": 24,
           "reveal": "fade",
           "title": "Prototype-first design",
-          "text": "The board and pieces are physical rather than just a screen mock-up, making scale, contrast, and handling part of the design process.",
+          "text": "The player across the table sees the same pieces upside down. Can they read the movement rules from their seat?",
           "takeaway": "A prototype is useful when it lets you inspect the real object players will use."
         },
         {
@@ -917,7 +996,7 @@
           "type": "paragraph",
           "spacing": 24,
           "reveal": "fade",
-          "text": "The next useful step is structured playtesting: verify that the movement rules are understood consistently, check whether turns stay engaging with four players, and adjust the board or rules where players hesitate. I am keeping those as validation goals rather than claiming balance has already been proven."
+          "text": "I would ask someone seated across the board to point out one legal move and explain the rule. I’d watch where they hesitate and whether they need to rotate the reference. I would record any rule disputes and how long each player waits between turns before revising the reference."
         }
       ],
       "sourcePage": "legacy-project-pages/four-player-circular-chess.html",
@@ -930,15 +1009,15 @@
       ],
       "status": "Prototype",
       "year": "2025",
-      "designPillars": "Board readability; four-player interaction; physical usability",
-      "gameplayLoop": "Plan a move; evaluate threats across the circular board; move a piece; respond to the other players.",
-      "mechanics": "Four starting zones and color-coded pieces help players distinguish ownership across the circular board.",
-      "levelDesign": "Circular layout with a shared centre and four distinct player approaches.",
-      "constraints": "Legibility from different seating positions; distinguishable player colors; practical size and handling of handmade pieces.",
-      "iterations": "Digital layout, physical board lettering, handmade pieces, and a photographed four-player setup.",
-      "contribution": "Designed the board concept and visual layout, prepared a rules reference, and produced the physical prototype and pieces.",
-      "team": "Personal project; solo design and prototyping.",
-      "results": "A tangible prototype documented through process photographs. Further playtesting and rules balancing remain future validation work.",
+      "designPillars": "",
+      "gameplayLoop": "",
+      "mechanics": "",
+      "levelDesign": "",
+      "constraints": "",
+      "iterations": "",
+      "contribution": "",
+      "team": "",
+      "results": "",
       "categories": [
         "Board Game Design",
         "Game Design",
@@ -946,12 +1025,27 @@
         "Tabletop Games"
       ],
       "thumbnail": "assets/images/cards/four-player-circular-chess.webp",
-      "thumbnailFor": "assets/images/CircularChess/circular-chess-play-setup.webp"
+      "thumbnailFor": "assets/images/CircularChess/circular-chess-play-setup.webp",
+      "views": [
+        {
+          "src": "assets/images/CircularChess/circular-chess-play-setup.webp",
+          "alt": "Four-player circular chess prototype arranged with red, yellow, green and blue pieces",
+          "caption": "Handmade setup · Four players see the board from different angles.",
+          "mark": []
+        },
+        {
+          "src": "assets/images/CircularChess/circular-chess-rules-layout.jpg",
+          "alt": "Digital circular board layout with four color-coded player zones and printed rules",
+          "caption": "Rule reference · Compare the movement rules with the physical squares.",
+          "mark": []
+        }
+      ],
+      "related": "beyond-guilt"
     },
     {
       "id": "the-fleshbound-curse",
       "title": "The Fleshbound Curse",
-      "tagline": "My first Unreal Engine 5 project: learn the basics, start building, and learn through the work.",
+      "tagline": "Early work · Finding my way around the Unreal Engine 5 editor.",
       "cover": "assets/images/TheFleshboundCurse/TFC_1.jpg",
       "banner": {
         "src": "assets/images/TheFleshboundCurse/TFC_1.jpg",
@@ -964,39 +1058,27 @@
       "genre": "Open World RPG",
       "role": "Solo Game Designer / Developer",
       "engine": "Unreal Engine 5",
-      "duration": "First Unreal Engine 5 project",
+      "duration": "",
       "platform": "PC",
       "cat": "entire",
       "vision": "",
-      "challenge": "As a complete beginner to Unreal Engine 5, get past the initial learning barrier and start making a real project.",
-      "solution": "Watch a small number of introductory tutorials to understand the editor and its tools, then learn by building the project independently.",
-      "outcome": "A solo project that served as a practical introduction to Unreal Engine 5 and a learning-by-doing workflow.",
-      "lessons": [
-        "Starting a project creates practical questions that make further learning more focused.",
-        "A first project can be valuable even when its primary goal is learning.",
-        "Progress comes from trying, debugging, and applying knowledge—not only consuming tutorials."
-      ],
+      "challenge": "",
+      "solution": "",
+      "outcome": "",
+      "lessons": [],
       "gallery": "",
       "blocks": [
         {
           "type": "heading",
           "spacing": 24,
           "reveal": "fade",
-          "text": "My first Unreal Engine 5 project."
+          "text": "Learning the editor"
         },
         {
           "type": "paragraph",
           "spacing": 24,
           "reveal": "fade",
-          "text": "The Fleshbound Curse was my first project in Unreal Engine 5, and I began it as a complete beginner. I watched one or two introductory tutorials to understand the editor, its windows, and its tools, then began developing the project solo."
-        },
-        {
-          "type": "design-note",
-          "spacing": 24,
-          "reveal": "fade",
-          "title": "Learn by building",
-          "text": "Instead of waiting until I had watched every tutorial, I used the project to discover what I needed to learn next.",
-          "takeaway": "The project represents my first hands-on learning experience with Unreal Engine 5."
+          "text": "My first useful UE5 lesson was how to navigate the editor. After a short introduction to its windows and tools, I used the scene I was building to decide which tool to learn next."
         },
         {
           "type": "carousel",
@@ -1037,27 +1119,14 @@
           "showDots": true,
           "showCaptions": true,
           "autoScroll": false
-        },
-        {
-          "type": "heading",
-          "spacing": 24,
-          "reveal": "fade",
-          "text": "Why this project matters"
-        },
-        {
-          "type": "paragraph",
-          "spacing": 24,
-          "reveal": "fade",
-          "text": "This project captures the transition from learning an unfamiliar engine to actively using it. It is presented as a learning project, not as a claim of production-level expertise at the time."
         }
       ],
       "sourcePage": "legacy-project-pages/TheFleshboundCurse.html",
       "tags": [
         "Unreal Engine 5",
-        "Solo Development",
-        "Learning by Doing"
+        "Solo Development"
       ],
-      "status": "Learning project",
+      "status": "Early work",
       "year": "Early UE5 project",
       "designPillars": "",
       "gameplayLoop": "",
@@ -1065,17 +1134,16 @@
       "levelDesign": "",
       "constraints": "",
       "iterations": "",
-      "contribution": "Developed the project independently as a first hands-on introduction to Unreal Engine 5.",
-      "team": "Solo project.",
-      "results": "A beginner solo project used to learn by building rather than relying on extended tutorial watching.",
+      "contribution": "",
+      "team": "",
+      "results": "",
       "categories": [
         "Game Design",
-        "Unreal Engine 5",
-        "Solo Development",
-        "Learning Project"
+        "Unreal Engine 5"
       ],
       "thumbnail": "assets/images/cards/the-fleshbound-curse.webp",
-      "thumbnailFor": "assets/images/TheFleshboundCurse/TFC_1.jpg"
+      "thumbnailFor": "assets/images/TheFleshboundCurse/TFC_1.jpg",
+      "related": "the-wrong-floor"
     }
   ],
   "notes": [],
@@ -1097,8 +1165,12 @@
         "Level design",
         "Player navigation"
       ],
-      "url": "https://www.linkedin.com/in/advaitrege/",
-      "id": "timeline-xorbix-experience"
+      "url": "",
+      "id": "timeline-xorbix-experience",
+      "projects": [
+        "railway-simulator",
+        "fps-shooter"
+      ]
     },
     {
       "date": "2025–2027",
@@ -1110,7 +1182,7 @@
         "Game Development",
         "Learning"
       ],
-      "url": "https://www.linkedin.com/in/advaitrege/",
+      "url": "",
       "id": "timeline-seamedu-studies"
     }
   ],
@@ -1120,5 +1192,32 @@
     "url": "assets/docs/Advait-Rege-Resume.pdf",
     "updatedAt": ""
   },
-  "timelineLayout": "vertical"
+  "timelineLayout": "vertical",
+  "featured": [
+    {
+      "id": "beyond-guilt",
+      "image": "assets/images/BeyondGuilt/sentence.webp",
+      "alt": "The judge’s book of possible sentences",
+      "label": "Systems design · Unity",
+      "summary": "I built a court that scores how you read the evidence. You decide what happens to the soul in front of you.",
+      "action": "Compare scoring rules",
+      "target": "scoring"
+    },
+    {
+      "id": "the-wrong-floor",
+      "alt": "A red-lit corridor with repeating doors and ceiling lights",
+      "label": "Solo horror game · UE5",
+      "summary": "I made one hallway stand in for a whole building. Each time the elevator opens, a small change can send you the other way.",
+      "action": "See the Blueprint logic",
+      "target": "blueprints"
+    },
+    {
+      "id": "abandoned-temple",
+      "alt": "Top-down layout with the route marked around the central ruins",
+      "label": "Level design · Two-hour exercise",
+      "summary": "I put the destination in sight across the ruins, then made the player walk the long way around. Trace the route and compare it with the walkthrough.",
+      "action": "Explore the map",
+      "target": "map"
+    }
+  ]
 }
